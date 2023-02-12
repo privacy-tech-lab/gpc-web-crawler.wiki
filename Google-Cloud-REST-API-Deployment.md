@@ -49,7 +49,7 @@ If it’s successful, you will see something like this:
 
 These steps create a new container revision with these updated settings and deploy it directly from the GCP UI.
 
-## • Store DB Credentials in Secrets Manager
+## • Store `DB Credentials` in Secrets Manager
 In order to access the database, your container needs to have DB credentials. If you look carefully, there is a section in the last image that says "Secrets". You will store all your DB credentials there. Below are the instructions for creating "Secrets".
 1. Go to [console.cloud.google.com](https://console.cloud.google.com/) > Secrets Manager
 2. Create 3 secrets with these names:
@@ -60,5 +60,34 @@ In order to access the database, your container needs to have DB credentials. If
    - `DB_NAME` (Your SQL database name)
 
    For Google Cloud MySQL configurations, reference [here](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Google-Cloud-MySQL-Configurations).
+3. Then you want to add Secret Manager Accessor Role to the Service Account. When you ran the `gcp run deploy` command earlier, GCP by default uses a service account as the user. For information about service account, check [here](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Google-Cloud-Configurations#-service-account).
 
+   1. Go to [console.cloud.google.com](https://console.cloud.google.com/) > IAM & Admin
+   2. Edit the “Compute Engine default service account”.
+   3. Click "Edit principal". (A small pencil icon in the rightmost column).
+   4. Click "+ ADD ANOTHER ROLE". Select “Secret Manager Secret Accessor” role (Search it in the pop-up search bar).
+   5. Save
 
+## • Redploy
+1. Open a terminal, run
+```
+gcloud run services update <YOUR_SERVICE_NAME> \
+--add-cloudsql-instances=<YOUR_INSTANCE_CONNECTION_NAME> \
+--update-env-vars=INSTANCE_CONNECTION_NAME=<YOUR_INSTANCE_CONNECTION_NAME> \
+--update-secrets=DB_USER=DB_USER:latest \
+--update-secrets=DB_PASS=DB_PASS:latest \
+--update-secrets=DB_NAME=DB_NAME:latest
+```
+
+Replace the following fields above (without the < and > of course):
+ - YOUR_SERVICE_NAME: with your service name from [console.cloud.google.com](https://console.cloud.google.com/) > Cloud Run. In our case, put `rest-api`.
+ - YOUR_INSTANCE_CONNECTION_NAME: with the instance connection name from [console.cloud.google.com](https://console.cloud.google.com/) > SQL > “Instance Connection Name” field. In our case, put `gpc-crawler-376916:us-central1:gpc-analysis-data`.
+
+2. You should see something like this:
+
+<img width="600" alt="Screen Shot 2023-02-11 at 21 00 32" src="https://user-images.githubusercontent.com/102534933/218327420-da0932bb-427c-468b-9227-1382b7ad4530.png">
+
+From there, open that <Service URL> in a browser. Try adding `/analysis` to the URL too. If `<Service URL>/analysis` shows analysis data, you have successfully deployed the rest api to GCP. If you modify any rows in your MySQL database, and refresh the API URL above, the changes should immediately reflect when calling the API.
+
+## • Resources
+For a complete guide of how to build and deploy a Node.js, Express, and MySQL REST API to GCP, reference the guide [here](https://billmartin.io/blog/how-to-build-and-deploy-a-nodejs-api-on-google-cloud).
