@@ -22,3 +22,19 @@ gcloud init
 ```
 6. Follow the instructions on your terminal. Reference [here](https://cloud.google.com/sdk/docs/initializing) for additional help. By the end of the process, you should have something like
 <img width="500" src="https://user-images.githubusercontent.com/102534933/218316636-0cbba046-8bf5-4fc8-bcc4-017055a46aa9.png">
+
+## • Accessing lab project
+1. Make sure you log into the lab google account at step 2 of [set up gcloud CLI](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Google-Cloud-Configurations/_edit#-setup-gcloud-cli).
+2. In the terminal, run
+```
+gcloud projects list
+```
+You should see something like this
+
+<img width="600" src="https://user-images.githubusercontent.com/102534933/218318620-e06b2b7b-547f-49d2-86fb-ad42a634128e.png">
+
+
+3. If there are multiple projects, make sure you are using `gpc-crawler`. To change your project, run
+```
+gcloud config set project $MY_PROJECT_ID
+```
