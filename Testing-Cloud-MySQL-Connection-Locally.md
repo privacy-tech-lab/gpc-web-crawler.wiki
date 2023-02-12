@@ -1,1 +1,0 @@
-## How to connect locally to Google Cloud MySQL database
