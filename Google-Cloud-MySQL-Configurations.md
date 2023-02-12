@@ -1,5 +1,3 @@
-## How to configure Google Cloud MySQL
-
 ## • Allowlist your IP address in Google Cloud MySQL instance
 1. Copy your IP address [here](https://www.whatsmyip.org/).
 2. Navigate to your Google Cloud SQL instance overview tab. You should see something like this
