@@ -1,6 +1,6 @@
 ## • Download the local version
-1. Currently there is only cloud version in our repo. By cloud version, I mean the rest api and selenium standalone firefox has been deployed to the Google Cloud Run. The so-called local version still uses Google Cloud MySQL as the database. To get the local version, I recommend checkout the commit `49d250185e7c54e59b7d0f7d88e55a7ea9bd8906`. See Step2
-2. Make sure you git command line tool installed. Clone the `gpc-web-crawler` repo. Open a terminal and navigate under the project directory, run
+1. Currently there is only cloud version in our repo. By cloud version, I mean the rest api and selenium standalone firefox has been deployed to the Google Cloud Run. The so-called local version of analysis extension still uses Google Cloud MySQL as the database. For a completely local analysis extension, check Step 12. 
+2. To get the local version, I recommend checkout the commit `49d250185e7c54e59b7d0f7d88e55a7ea9bd8906`. Make sure you have git command line tool installed. Clone the `gpc-web-crawler` repo. Open a terminal and navigate under the project directory, run
 ```
 git checkout 49d250185e7c54e59b7d0f7d88e55a7ea9bd8906
 ```
@@ -46,4 +46,33 @@ Download MySQL workbench [here](https://www.mysql.com/products/workbench/). Foll
 
 11. After the extension is installed, you should be able to see the extension icon turning yellow. After about 10 seconds, the icon will turn back to blue. This means one analysis run is complete. You can view the analysis result at `http://localhost:8080/analysis`.
 
-## • How to run the crawler locally
+12. You can also get analysis data through downloading the csv data. You can use the keyboard shortcuts for downloading the csv by pressing `Option + Shift + C` (For Mac). This step does not require the rest api. Analysis data is stored in the browser database. This functionality is preserved in the cloud crawler as well.
+
+## • How to run a completely local crawler
+1. navigate to the `selenium-optmeowt-crawler` folder, and run
+
+```console
+npm install
+```
+2. The crawler runs in a headless browser (browser with not GUI) by default. To use a headful browser, replace `headless` in the crawler script with `headful`.
+
+3. To start the crawler, run
+```console
+node local-crawler.js
+```
+
+4. If you are using a headless crawler, you can check the terminal for the status of your crawler. If you are using a headful crawler, you should see a newly opened Firefox Nightly browser. 
+
+## • How to run a docker crawler locally
+1. Make sure you have [docker](https://www.docker.com/) installed. I recommend installing the docker desktop. 
+2. Navigate to the `selenium-optmeowt-crawler` folder, and on the terminal, run
+
+```console
+npm install
+```
+3. On your terminal, run
+```console
+docker run -d -p 4444:4444 -v /dev/shm:/dev/shm selenium/standalone-firefox:dev
+```
+Check your docker desktop > Container. You should see a running container with IMAGE `selenium/standalone-firefox:dev` and PORT(S) `4444:4444`.
+4. Open a browser and visit http://localhost:4444. You should see `Selenium Grid` running.
