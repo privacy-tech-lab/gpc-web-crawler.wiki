@@ -3,11 +3,11 @@
 2. Before deploying rest api to GCP, make sure rest api works locally. It is always easier to debug locally. Instructions on how to test rest api locally can be found [here](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Running-Locally).
 3. Configure your `gcloud cli` properly. Instructions can be found [here](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Google-Cloud-Configurations).
 2. Navigate to the root directory of rest api in terminal by running:
-```
+```console
 cd rest-api
 ```
 3. Run
-```
+```console
 gcloud run deploy
 ```
 
@@ -70,7 +70,7 @@ In order to access the database, your container needs to have DB credentials. If
 
 ## • Redploy
 1. Open a terminal, run
-```
+```console
 gcloud run services update <YOUR_SERVICE_NAME> \
 --add-cloudsql-instances=<YOUR_INSTANCE_CONNECTION_NAME> \
 --update-env-vars=INSTANCE_CONNECTION_NAME=<YOUR_INSTANCE_CONNECTION_NAME> \
