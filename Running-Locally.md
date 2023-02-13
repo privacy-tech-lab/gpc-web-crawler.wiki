@@ -1,7 +1,7 @@
 ## • Download the local version
 1. Currently there is only cloud version in our repo. By cloud version, I mean the rest api and selenium standalone firefox has been deployed to the Google Cloud Run. The so-called local version of analysis extension still uses Google Cloud MySQL as the database. For a completely local analysis extension, check Step 12. 
 2. To get the local version, I recommend checkout the commit `49d250185e7c54e59b7d0f7d88e55a7ea9bd8906`. Make sure you have git command line tool installed. Clone the `gpc-web-crawler` repo. Open a terminal and navigate under the project directory, run
-```
+```console
 git checkout 49d250185e7c54e59b7d0f7d88e55a7ea9bd8906
 ```
 ## • How to run REST API and analysis extension locally
