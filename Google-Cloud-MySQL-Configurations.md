@@ -16,6 +16,8 @@
 ## • Add your user account in Google Cloud MySQL instance
 1. Click on "Users" on the sidebar of your Google Cloud SQL instance overview tab. You should see something like this
 <img width="700" alt="Screen Shot 2023-02-11 at 21 17 15" src="https://user-images.githubusercontent.com/102534933/218289328-7c8670e4-eeb7-4b02-bdee-de45e26b1899.png">
+<img width="700" alt="Screenshot 2023-02-20 at 9 53 02 AM" src="https://user-images.githubusercontent.com/40359590/220139061-0f09c091-6839-4d7c-b3e1-a2c106a09a1d.png">
+
 
 2. Click on "ADD USER ACCOUNT". Follow the instructions on the pop-up window to add your username and password.
 
