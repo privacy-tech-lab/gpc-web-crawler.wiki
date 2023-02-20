@@ -7,6 +7,8 @@
 
 3. Click on "Edit". Scroll down to "Connections". Click on "ADD NETWORK". Paste your IP address from Step1. Click "Done".
 <img width="700" alt="Screen Shot 2023-02-11 at 21 10 22" src="https://user-images.githubusercontent.com/102534933/218289272-081b010c-cbab-49d0-a375-8e0dab5b99c5.png">
+<img width="1375" alt="Screenshot 2023-02-20 at 9 52 04 AM" src="https://user-images.githubusercontent.com/40359590/220138849-49dedc07-6b85-415e-99b4-a39c5c8572e3.png">
+
 
 4. Scroll down to bottom of the page and click on "SAVE".
 5. You have allowed your IP address for SQL connection.
