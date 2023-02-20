@@ -68,7 +68,7 @@ In order to access the database, your container needs to have DB credentials. If
    4. Click "+ ADD ANOTHER ROLE". Select “Secret Manager Secret Accessor” role (Search it in the pop-up search bar).
    5. Save
 
-## • Redploy
+## • Redeploy
 1. Open a terminal, run
 ```console
 gcloud run services update <YOUR_SERVICE_NAME> \
