@@ -1,3 +1,5 @@
+The REST API is already deployed for the 2 database tables [here](https://rest-api-dl7hml6cxq-uc.a.run.app/analysis) and [here](https://rest-api-dl7hml6cxq-uc.a.run.app/analysis2). The Primary deployment instructions are only necessary for the first time you deploy the REST API for a Google Cloud account. If you are a lab member who is modifying the REST API for our lab account, you would follow the Redeploy instructions.
+
 ## • Primary deployment
 1. Make sure you download the source code of rest api [here](https://github.com/privacy-tech-lab/gpc-web-crawler/tree/main/rest-api).
 2. Before deploying rest api to GCP, make sure rest api works locally. It is always easier to debug locally. Instructions on how to test rest api locally can be found [here](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Running-Locally).
