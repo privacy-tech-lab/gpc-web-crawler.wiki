@@ -1,3 +1,5 @@
+Currently, we are using a local crawler, but in case we return to using a cloud crawler, here are instructions on how to deploy a Selenium Docker image to Cloud Run.
+
 ## • How to deploy a Selenium Docker image to Cloud Run:
 
 1. Install Docker desktop on your computer. 
