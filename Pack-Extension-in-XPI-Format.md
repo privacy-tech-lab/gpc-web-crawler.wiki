@@ -8,14 +8,15 @@ npm run build
 ```
 "browser_specific_settings": {
     "gecko": {
-      "id": "{7f22397f-fb61-47e2-9e4b-4ddd98faa275}"
+      "id": "{daf44bf7-a45e-4450-979c-91cf07434c3d}"
     }
   }
 ```
 
-Your script should look like this
+Your script should look like this:
 
-<img width="500" alt="Screen Shot 2023-02-11 at 21 00 32" src="https://user-images.githubusercontent.com/102534933/218352183-60ef54ce-4139-4762-83a3-0de3b32dcdc7.png">
+<img width="470" alt="Screenshot 2023-06-10 at 1 00 09 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/37aaacf3-c4b8-4550-8e9e-d50f06b78801">
+
 
 Save it!
 
