@@ -15,7 +15,7 @@ npm run build
 
 Your script should look like this:
 
-<img width="470" alt="Screenshot 2023-06-10 at 1 00 09 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/37aaacf3-c4b8-4550-8e9e-d50f06b78801">
+<img width="472" alt="Screenshot 2023-06-10 at 1 11 38 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/90a86845-1887-4a7b-9ecf-0adf8316ac01">
 
 
 Save it!
