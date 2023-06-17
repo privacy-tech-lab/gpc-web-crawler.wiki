@@ -1,6 +1,4 @@
-## • How to run REST API
-
-1. navigate to the `rest-api` folder, and run
+1. Navigate to the `rest-api` folder, and run
 
 ```console
 npm install
