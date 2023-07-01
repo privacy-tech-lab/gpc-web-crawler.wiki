@@ -24,5 +24,6 @@ To run the REST API with the debugging table, run
 ```console
 node index.js debug
 ```
+For more information on the debugging table, see the [wiki](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Setting-Up-Local-SQL-Database#3-debugging-table-optional).
 
 4. Open a browser and navigate to `http://localhost:8080/analysis` and check if you can see the analysis data.
