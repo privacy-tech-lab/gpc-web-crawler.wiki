@@ -13,7 +13,7 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-3. To run the REST API, run
+3. To run the REST API without the debugging table, run
 
 ```console
 node index.js
