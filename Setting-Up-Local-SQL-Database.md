@@ -21,3 +21,8 @@ This table is used as a console log since we have not found a good way to have a
 node index.js debug
 ```
 
+If you don't want to use the debugging table, run the rest api with the usual command:
+```console
+node index.js 
+```
+
