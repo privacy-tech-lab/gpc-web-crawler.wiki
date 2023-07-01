@@ -19,4 +19,10 @@ DB_PASSWORD=
 node index.js
 ```
 
+To run the REST API with the debugging table, run 
+
+```console
+node index.js debug
+```
+
 4. Open a browser and navigate to `http://localhost:8080/analysis` and check if you can see the analysis data.
