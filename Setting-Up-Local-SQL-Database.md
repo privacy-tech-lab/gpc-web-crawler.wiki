@@ -10,3 +10,14 @@ Paste in the following query and click “Go” at the bottom of the page to cre
 ```console
 CREATE TABLE entries (id INTEGER PRIMARY KEY AUTO_INCREMENT, site_id INTEGER, domain varchar(255), dns_link BOOLEAN, sent_gpc BOOLEAN, uspapi_before_gpc varchar(255), uspapi_after_gpc varchar(255),uspapi_opted_out varchar(255), usp_cookies_before_gpc varchar(255), usp_cookies_after_gpc varchar(255), usp_cookies_opted_out varchar(255));
 ```
+
+### 3. Debugging Table (optional)
+This is an optional table that can be set up using the command: 
+```console 
+CREATE TABLE debug (id INTEGER PRIMARY KEY AUTO_INCREMENT, domain varchar(255), a varchar(4000), b varchar(4000));
+```
+This table is used as a console log since we have not found a good way to have a console log for the analysis extension during crawls. The purpose of the debugging table is to help identify bugs in the analysis extension as well as help people understand the flow of how a site is analyzed. The columns allow for logging the domain as well as 2 other things of choice. In general, the debugging statements we have included log the line number in column a and the function that contains this line in column b. These statements are used to confirm that the functions are running as expected. The function in analysis.js that posts to the debug table is called post_to_debug. To use the debugging table after you set it up, you must run the rest api with 
+```console 
+node index.js debug
+```
+
