@@ -16,7 +16,9 @@ This is an optional table that can be set up using the command:
 ```console 
 CREATE TABLE debug (id INTEGER PRIMARY KEY AUTO_INCREMENT, domain varchar(255), a varchar(4000), b varchar(4000));
 ```
-This table is used as a console log since we have not found a good way to have a console log for the analysis extension during crawls. The purpose of the debugging table is to help identify bugs in the analysis extension as well as help people understand the flow of how a site is analyzed. The columns allow for logging the domain as well as 2 other things of choice. In general, the debugging statements we have included log the line number in column a and the function that contains this line in column b. These statements are used to confirm that the functions are running as expected. The function in analysis.js that posts to the debug table is called post_to_debug. To use the debugging table after you set it up, you must run the rest api with 
+This table is used as a console log since we have not found a good way to have a console log for the analysis extension during crawls. The purpose of the debugging table is to help identify bugs in the analysis extension as well as help people understand the flow of how a site is analyzed. The columns allow for logging the domain as well as 2 other things of choice. In general, the debugging statements we have included log the line number in column a and the function that contains this line in column b. These statements are used to confirm that the functions are running as expected. The function in analysis.js that posts to the debug table is called post_to_debug. 
+
+To use the debugging table after you set it up, you must run the rest api with: 
 ```console 
 node index.js debug
 ```
@@ -26,3 +28,4 @@ If you don't want to use the debugging table, run the rest api with the usual co
 node index.js 
 ```
 
+Your choice to use or not use the debugging table will not influence the performance of the crawler.
