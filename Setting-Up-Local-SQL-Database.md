@@ -8,7 +8,7 @@ Go to http://localhost/phpmyadmin/ to set up the database. Click New and create 
 Paste in the following query and click “Go” at the bottom of the page to create a table named “entries”:
 
 ```console
-CREATE TABLE entries (id INTEGER PRIMARY KEY AUTO_INCREMENT, site_id INTEGER, domain varchar(255), dns_link BOOLEAN, sent_gpc BOOLEAN, uspapi_before_gpc varchar(255), uspapi_after_gpc varchar(255),uspapi_opted_out varchar(255), usp_cookies_before_gpc varchar(255), usp_cookies_after_gpc varchar(255), usp_cookies_opted_out varchar(255));
+CREATE TABLE entries (id INTEGER PRIMARY KEY AUTO_INCREMENT, site_id INTEGER, domain varchar(255), dns_link BOOLEAN, sent_gpc BOOLEAN, uspapi_before_gpc varchar(255), uspapi_after_gpc varchar(255), usp_cookies_before_gpc varchar(255), usp_cookies_after_gpc varchar(255));
 ```
 
 ### 3. Debugging Table (optional)
