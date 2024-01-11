@@ -4,7 +4,7 @@
 npm install
 ```
 
-2. Create a `.env` file with the following information: 
+2. Create a file named `.env` with the following information: 
 ```console
 DB_CONNECTION=mysql
 DB_HOST=localhost
