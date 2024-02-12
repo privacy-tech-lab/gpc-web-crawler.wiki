@@ -1,13 +1,36 @@
-A list of things to check before starting a crawl:
-1. the correct csv file name is in local-crawler.js
+## A list of things to check before starting a crawl:
+1. the correct crawl sites csv file name is in local-crawler.js line 12 (i.e. make sure you are crawling the right sites)
 2. the rest api is started with the `debug` table on
 3. the `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom)
 <img width="600" alt="Screenshot 2024-02-06 at 8 42 38 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/d16d478a-a9d0-46c5-b7e1-fae21ea9c148">
 
 4. the VPN is on and connected to a LA IP address
-5. the xpi file is updated
+5. the extension's xpi file is updated to the most recent version
 6. the Mac's display settings ensure that the display won't turn off:
 <img width="600" alt="Screenshot 2024-02-06 at 8 41 30 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/3395dd3b-7443-4fcd-b57d-62b64c5c1e38">
 
-7. all screenshots are cleared from the error-logging folder (error-logging.json will be overwritten); this isn't necessary, just convenient to know which screenshots are from the current crawl
+7. everything is cleared from the error-logging folder (this isn't mandatory, just convenient to know which screenshots are from the current crawl. `error-logging.json` will be overwritten anyways)
+
+## Saving Crawl Data when crawling our 8-batch dataset / Analyzing the data in Google colab:
+1. Create a folder to hold all crawl data. For example, our December crawl data folder was called Crawl_Data_Dec_2023.
+1. Inside that folder, create a folder to hold the data for each batch. For example, the first batch's folder should be named pt1.
+3. After that batch is finished, save analysis data, debugging data, error-logging folder, and terminal output. The following are examples for naming the first batch.
+* Saving analysis data: load http://localhost:8080/analysis. Select all data with ctrl-a. Save it to the pt1 folder using ctrl-s. It must be named `analysis-pt1.json`.
+* Saving debugging data: load http://localhost:8080/debug. Save it to the pt1 folder using ctrl-s. For consistency, name it `debug-pt1.json`
+* Saving error-logging folder: Leave all names as they are and copy the error-logging folder into the pt1 folder.
+* Saving terminal output: name it `Terminal Saved Output-pt1.txt`. We need this to determine the total crawl duration.
+
+The general folder setup should look like this:
+
+<img width="473" alt="Screenshot 2024-02-12 at 2 44 54 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/328308e0-b10d-4eb2-b837-d8afc9a9a0aa">
+
+4. Upload all crawl data to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing) in Google drive, either incrementally as each batch finishes or all at the end. Keep the file structure created here. 
+5. After the 8 batches are done, the redo sites need to be identified and run. (redo sites are sites that had an error and a subdomain. We redo those sites without the subdomain). The [following colab](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link) will identify those sites (modify path1 to be the path to the new data). Two files will be created: `redo-sites.csv` and `redo-original-sites.csv`; the first contains the sites you will crawl again (i.e. without the subdomains), and the second contains the same sites but with their subdomains (used to identify the exact sites later). Put both of these files into the equivalent of Crawl_Data_Dec_2023 in the drive.
+6. Crawl `redo-sites.csv`, and save the usual data, substituting redo in for pt1 in folder and file names. The redo data will override the initially collected data in the analysis colab.
+7. Open the most recent \<month>_Processing_Analysis_Data colab [here](https://drive.google.com/drive/folders/1rmPkSw-X4KRx45X7PWAmnrF117h8Fdr-?usp=drive_link). Make a copy for the new data, so we can separate analysis by crawl. Change the end of the data-path variable to the folder you created in step 1. You should be able to run it.
+
+When in doubt, follow the file structure from previous crawls. All data and analysis code can be found [here in the drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing).
+
+
+
 
