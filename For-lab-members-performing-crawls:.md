@@ -11,7 +11,7 @@
 
 7. everything is cleared from the error-logging folder (this isn't mandatory, just convenient to know which screenshots are from the current crawl. `error-logging.json` will be overwritten anyways)
 
-## Saving Crawl Data when crawling our 8-batch dataset / Analyzing the data in Google colab:
+## Saving Crawl Data when crawling our 8-batch dataset:
 1. Create a folder to hold all crawl data. For example, our December crawl data folder was called Crawl_Data_Dec_2023.
 1. Inside that folder, create a folder to hold the data for each batch. For example, the first batch's folder should be named pt1.
 3. After that batch is finished, save analysis data, debugging data, error-logging folder, and terminal output. The following are examples for naming the first batch.
@@ -30,6 +30,10 @@ The general folder setup should look like this:
 7. Open the most recent \<month>_Processing_Analysis_Data colab [here](https://drive.google.com/drive/folders/1rmPkSw-X4KRx45X7PWAmnrF117h8Fdr-?usp=drive_link). Make a copy for the new data, so we can separate analysis by crawl. Change the end of the data-path variable to the folder you created in step 1. You should be able to run it.
 
 When in doubt, follow the file structure from previous crawls. All data and analysis code can be found [here in the drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing).
+
+## General Info about data analysis in the colabs:
+### GPP String decoding:
+The GPP String encoding/decoding process is described by the IAB [here](https://github.com/InteractiveAdvertisingBureau/Global-Privacy-Platform/blob/main/Core/Consent%20String%20Specification.md). The IAB has a [website](https://iabgpp.com/#) to decode and encode GPP strings. This is helpful for spot checking and is the quickest way to encode/decode single GPP strings. They also have a [JS library](https://www.npmjs.com/package/@iabgpp/cmpapi) to encode and decode GPP strings on websites. Because we cannot directly use this library to decode GPP strings in Python, we converted the JS library to Python and use that for decoding (Python library found [here](https://drive.google.com/drive/folders/1b542jvVWm4ny9h_12fplL_VRvBfEVxFX?usp=drive_link)). The Python library will need to be updated when the IAB adds more sections to the GPP string. More information on updating the Python library and why we use it can be found in [issue 89](https://github.com/privacy-tech-lab/gpc-web-crawler/issues/89). GPP strings are automatically decoded using the Python library in the colabs. Example usage of the Python library for decoding a column of GPP strings can be found in the GPP Example Decoding section of the \<month>_Processing_Analysis_Data colab [here](https://drive.google.com/drive/folders/1rmPkSw-X4KRx45X7PWAmnrF117h8Fdr-?usp=drive_link).
 
 
 
