@@ -1,4 +1,6 @@
-## A list of things to check before starting a crawl:
+This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. If you are not performing a full crawl, this page is irrelevant.
+
+## A list of things to check before starting a batch of the full crawl:
 1. the correct crawl sites csv file name is in local-crawler.js line 12 (i.e. make sure you are crawling the right sites)
 2. the rest api is started with the `debug` table on
 3. the `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom)
