@@ -27,7 +27,7 @@ Save it!
 
 You should see that `myextension.xpi` appears under the current directory. Move it to the `gpc-web-crawler/selenium-optmeowt-crawler` directory.
 
-Tip: if you are making a lot of modifications to the analysis extension and need to frequently pack it to test these changes, it is definitely worthwhile to write a shell script to pack the extension and put it into the selenium-optmeowt-crawler directory for you.
+Tip: if you are making a lot of modifications to the analysis extension and need to frequently pack it to test these changes, it is definitely worthwhile to use a shell script like this one ([xpi-packing-shell-script.txt](https://github.com/privacy-tech-lab/gpc-web-crawler/files/15028553/xpi-packing-shell-script.txt)) to pack the extension and put it into the selenium-optmeowt-crawler directory for you.
 
 5. To test if your extension is packed successfully, you can open a Firefox Nightly browser and directly drag `myextension.xpi` file into your browser window. If a pop-up window appears and asks if you want to install the add-on, you have successfully converted your extension into xpi format. If the pop-up window tells you the extension appears to be corrupt, make sure you have done all the above steps correctly. Check if you performed each step under the correct directory. If the pop-up window tells you the extension is unsigned, check Step 6.
 
