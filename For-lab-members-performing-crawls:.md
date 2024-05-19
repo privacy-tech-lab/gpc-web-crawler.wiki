@@ -1,4 +1,4 @@
-This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. If you are not performing a full crawl, this page is irrelevant.
+This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. Performing a full crawl consists of crawling `crawl-set-pt1.csv` - `crawl-set-pt8.csv` (our crawl set divided into 8 batches), `redo-sites.csv` (which you create based on these results), and collecting the well-known data using the [well-known-collection.py](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/selenium-optmeowt-crawler/well-known-collection.py) python script.
 
 ## A list of things to check before starting a batch of the full crawl:
 1. the correct crawl sites csv file name is in local-crawler.js line 12 (i.e. make sure you are crawling the right sites)
@@ -31,9 +31,11 @@ The general folder setup should look like this:
 6. Crawl `redo-sites.csv`, and save the usual data, substituting redo in for pt1 in folder and file names. The redo data will override the initially collected data in the analysis colab.
 7. Run the `well-known-collection.py` script as described [in the readme](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md#well-knowngpcjson-python-script) to collect the well-known data.
 8. Create a well-known folder in the equivalent of Crawl_Data_Dec_2023 in the drive. Put the `well-known-data.csv` and `well-known-errors.json` output files into this folder. Save the terminal output as `Terminal Saved Output-wellknown.txt` and put it into this folder.
-8. Open the most recent \<month>_Processing_Analysis_Data colab [here](https://drive.google.com/drive/folders/1rmPkSw-X4KRx45X7PWAmnrF117h8Fdr-?usp=drive_link). Make a copy for the new data, so we can separate analysis by crawl. Change the end of the data-path variable to the folder you created in step 1. You should be able to run it.
 
 When in doubt, follow the file structure from previous crawls. All data and analysis code can be found [here in the drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing).
+
+## Parsing/Analyzing Crawl Data
+After the full crawl is done and the data is saved in the correct format, parse the data using [this colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). The parsed data will appear in [this google sheet](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing). Graphs for that month can be created by running [this colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link). Graphs comparing data from multiple crawls can be created using [this colab](https://colab.research.google.com/drive/1wiSRCBXstgzePLBCZ7sEWnbxdkBA_b3T?usp=sharing). Figures are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link). [This colab](https://colab.research.google.com/drive/12e87xF7nPhIRE-JR4zAcNaWR88Yutv9Q?usp=sharing) serves as a library for the other colabs. 
 
 ## General Info about data analysis in the colabs:
 ### GPP String decoding:
