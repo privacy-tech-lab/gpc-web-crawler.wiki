@@ -38,14 +38,14 @@ When in doubt, follow the file structure from previous crawls. All data and anal
 After the full crawl is done and the data is saved in the correct format, parse the data using [this colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). The parsed data will appear in [this google sheet](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing). Graphs for that month can be created by running [this colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link). Graphs comparing data from multiple crawls can be created using [this colab](https://colab.research.google.com/drive/1wiSRCBXstgzePLBCZ7sEWnbxdkBA_b3T?usp=sharing). Figures are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link). [This colab](https://colab.research.google.com/drive/12e87xF7nPhIRE-JR4zAcNaWR88Yutv9Q?usp=sharing) serves as a library for the other colabs. 
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) documentation: 
-1. Files of 8 batches of crawl set (name: 'crawl-set-pt1.csv' - 'crawl-set-pt8.csv') and the full crawl set
-2. Folders of the result of our past crawls (name: 'Crawl_Data__Month_Year_')
-3. A folder that explains and justifies our methodology and process of the collection of sites to crawl (name: 'Collecting_Sites_To_Crawl'; helpful files on the folder: [ReadMe](https://docs.google.com/document/d/1MpixNs2A9kxtbEDWE6sAgagknOjIt6TfRTMRAiGsh9k/edit?usp=sharing) and [Methodology](https://docs.google.com/document/d/1pflk5ledbwyBheqYFDn0pzi01uc-SMGzonUAV378Hts/edit?usp=sharing))
-4. A folder of our analysis that process the SimilarWeb data and determine what Tranco rank would have sufficient traffic to be subject to CCPA (name: 'similarweb')
-5. A file that has the result of the manual analysis of up to 70 ad networks' privacy policy (name: 'Ad_network_Analysis'; helpful resource: 'Methodology' tab) 
-6. A file that has a collation of detailed information regarding sites in our crawl set (name: 'Web_Crawl_Domains_2023; include their ad networks, contact information, Tranco ranks, etc) 
-7. A folder of ground truth data collection on validation set of sites that verifies the USPS and GPP via the USPAPI value, Optanonconsent cookie, GPP string value before and after GPC signal (name: 'GPC_Detection_Performance')
-8. A folder that has all the Google Collabs for parsing, processing and analyzing the crawl results and the figures created from the analysis (name: 'Processing_Analysis_Data')
+- `Web_Crawler/crawl-set-pt1.csv/' - 'Web_Crawler/crawl-set-pt8.csv/': Files of 8 batches of crawl set.
+- 'Web_Crawler/Crawl_Data__Month_Year_' (eg. Crawl_Data_April_2024): Folders of the result of our past crawls.
+- 'Web_Crawler/Ad_Network_Analysis': A file that has the result of the manual analysis of up to 70 ad networks' privacy policy
+- 'Web_Crawler/Web_Crawl_Domains_2023': A file that has a collation of detailed information regarding sites in our crawl set (ie. their ad networks, contact information, Tranco ranks)
+- 'Web_Crawler/Collecting_Sites_To_Crawl': A folder that explains and justifies our methodology and process of the collection of sites to crawl ([ReadMe](https://docs.google.com/document/d/1MpixNs2A9kxtbEDWE6sAgagknOjIt6TfRTMRAiGsh9k/edit?usp=sharing) and [Methodology](https://docs.google.com/document/d/1pflk5ledbwyBheqYFDn0pzi01uc-SMGzonUAV378Hts/edit?usp=sharing))
+- 'Web_Crawler/similarweb': A folder of our analysis that process the SimilarWeb data and determine what Tranco rank would have sufficient traffic to be subject to CCPA.
+- 'Web_Crawler/GPC_Detection_Performance': A folder of ground truth data collection on validation set of sites that verifies the USPS and GPP via the USPAPI value, Optanonconsent cookie, GPP string value before and after GPC signal
+- 'Web_Crawler/'Processing_Analysis_Data' A folder that has all the Google Collabs for parsing, processing and analyzing the crawl results and the figures created from the analysis 
 
 
 ## What to do if a crawl fails in the middle:
