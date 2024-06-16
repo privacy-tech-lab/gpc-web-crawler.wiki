@@ -46,8 +46,8 @@ After the full crawl is done and the data is saved in the correct format, parse 
 
 - `crawl-set-pt1.csv/` -- `crawl-set-pt8.csv/`: Files of 8 batches of crawl set.
 - `Crawl_Data_Month_Year_` (e.g., Crawl_Data_April_2024): Folders of the result of our past crawls.
-- `Crawl_Data`: A file that compiles all the Crawl Data accumulated over the series of crawls (a compiled version of the `Crawl_Data_Month_Year_`)
-- `sites_with_GPP` :  A file that collates all the sites with GPP (as of December 2023); this analysis is now reflected as statistics as a figure in `Processing_Analysis_Data`
+- `Crawl_Data`: A file that compiles all the Crawl Data accumulated over the series of crawls (a compiled version of the `Crawl_Data_Month_Year_`).
+- `sites_with_GPP` :  A file that collates all the sites with GPP (as of December 2023); this analysis is now reflected as statistics as a figure in `Processing_Analysis_Data`.
 - `Ad_Network_Analysis`: A file that has the result of the manual analysis of up to 70 ad networks' privacy policies.
 - `Web_Crawl_Domains_2023`: A file that has a collation of detailed information regarding sites in our crawl set (i.e., their ad networks, contact information, Tranco ranks).
 - `Collecting_Sites_To_Crawl`: A folder with files that explain and justify our methodology and process of the collection of sites to crawl ([ReadMe](https://docs.google.com/document/d/1MpixNs2A9kxtbEDWE6sAgagknOjIt6TfRTMRAiGsh9k/edit?usp=sharing) and [Methodology](https://docs.google.com/document/d/1pflk5ledbwyBheqYFDn0pzi01uc-SMGzonUAV378Hts/edit?usp=sharing)).
