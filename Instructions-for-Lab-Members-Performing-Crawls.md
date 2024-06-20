@@ -16,7 +16,7 @@ This page provides guidance for running and saving data from a crawl of our full
 
 7. Everything is cleared from the error-logging folder (this isn't mandatory, just convenient to know which screenshots are from the current crawl. `error-logging.json` will be overwritten anyways).
 
-## Saving Crawl Data when crawling our 8-batch dataset:
+## Saving crawl data when crawling our 8-batch dataset:
 
 1. Create a folder to hold all crawl data. For example, our December crawl data folder was called Crawl_Data_Dec_2023.
 1. Inside that folder, create a folder to hold the data for each batch. For example, the first batch's folder should be named pt1.
