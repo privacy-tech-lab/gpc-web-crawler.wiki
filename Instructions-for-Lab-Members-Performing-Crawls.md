@@ -2,7 +2,7 @@ This page provides guidance for running and saving data from a crawl of our full
 
 ## A list of things to check before starting a batch of the full crawl:
 
-1. The correct crawl sites csv file name is in local-crawler.js line 12 (i.e. make sure you are crawling the right sites).
+1. The correct crawl sites csv file name is in local-crawler.js line 12 (i.e., make sure you are crawling the right sites).
 2. The REST API is started with the `debug` table on.
 3. The `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom).
 
@@ -31,7 +31,7 @@ This page provides guidance for running and saving data from a crawl of our full
    <img width="473" alt="Screenshot 2024-02-12 at 2 44 54 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/328308e0-b10d-4eb2-b837-d8afc9a9a0aa">
 
 4. Upload all crawl data to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing) in Google drive, either incrementally as each batch finishes or all at the end. Keep the file structure created here. 
-5. After the 8 batches are done, the redo sites need to be identified and run. (redo sites are sites that had an error and a subdomain. We redo those sites without the subdomain). The [following colab](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link) will identify those sites (modify path1 to be the path to the new data). Two files will be created: `redo-sites.csv` and `redo-original-sites.csv`; the first contains the sites you will crawl again (i.e. without the subdomains), and the second contains the same sites but with their subdomains (used to identify the exact sites later). Put both of these files into the equivalent of Crawl_Data_Dec_2023 in the drive.
+5. After the 8 batches are done, the redo sites need to be identified and run. (redo sites are sites that had an error and a subdomain. We redo those sites without the subdomain). The [following colab](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link) will identify those sites (modify path1 to be the path to the new data). Two files will be created: `redo-sites.csv` and `redo-original-sites.csv`; the first contains the sites you will crawl again (i.e., without the subdomains), and the second contains the same sites but with their subdomains (used to identify the exact sites later). Put both of these files into the equivalent of Crawl_Data_Dec_2023 in the drive.
 6. Crawl `redo-sites.csv`, and save the usual data, substituting redo in for pt1 in folder and file names. The redo data will override the initially collected data in the analysis colab.
 7. Run the `well-known-collection.py` script as described [in the readme](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md#well-knowngpcjson-python-script) to collect the well-known data.
 8. Create a well-known folder in the equivalent of Crawl_Data_Dec_2023 in the drive. Put the `well-known-data.csv` and `well-known-errors.json` output files into this folder. Save the terminal output as `Terminal Saved Output-wellknown.txt` and put it into this folder.
@@ -57,7 +57,7 @@ After the full crawl is done and the data is saved in the correct format, parse 
 
 ## What to do if a crawl fails in the middle:
 
-If a crawl fails in the middle of a batch (i.e. completely stops running), just restart from where it left off. This means change the following line in local-crawler.js `for (let site_id in sites) {` to `for (let site_id = x; site_id < sites.length; site_id++){ //replace x with the site_id you want + 1`. You can determine the last input site id by looking in the analysis database and start after that one. Before you start crawling again, rename the existing `error-logging.json` to any other file name. Otherwise, you will lose all errors up until the crawl failed; these errors are necessary for parsing in the colabs. (error-logging.json is overwritten with the error object stored in local-crawler.js every time there is an error). After the whole batch has successfully completed, manually merge the error json files so that all errors for the batch are in `error-logging.json`.
+If a crawl fails in the middle of a batch (i.e., completely stops running), just restart from where it left off. This means change the following line in local-crawler.js `for (let site_id in sites) {` to `for (let site_id = x; site_id < sites.length; site_id++){ //replace x with the site_id you want + 1`. You can determine the last input site id by looking in the analysis database and start after that one. Before you start crawling again, rename the existing `error-logging.json` to any other file name. Otherwise, you will lose all errors up until the crawl failed; these errors are necessary for parsing in the colabs. (error-logging.json is overwritten with the error object stored in local-crawler.js every time there is an error). After the whole batch has successfully completed, manually merge the error json files so that all errors for the batch are in `error-logging.json`.
 
 ## General info about data analysis in the colabs:
 
