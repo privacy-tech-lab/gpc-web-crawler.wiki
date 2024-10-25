@@ -19,11 +19,19 @@
    ```
 
 7. To start the crawler, run from within the crawler directory:
-
+   - For macs:
    ```console
-   node local-crawler.js -d
+   node local-crawler.js -m
+   ```
+   - For Windows OS:
+   ```console
+   node local-crawler.js -w
+   ```
+   If you receive the error `WebDriverError: Process unexpectedly closed with status 0`, update Firefox Nightly to the latest version.
+   If you receive the error "Error: Could not locate Firefox on the current system" then find the location of the firefox binary, the default locations can be found in the [official Firefox documentation](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions#:~:text=of%20Firefox%20are%3A-,System,-Default%20location), and run:
+   ```console
+   node local-crawler.js -bin /path/to/firefox
    ```
 
-   If you receive the error `WebDriverError: Process unexpectedly closed with status 0`, update Firefox Nightly to the latest version.
-
+ 
 8. To check the analysis results, open a browser and navigate to <http://localhost:8080/analysis>. Ports may be different depending on your local server setup. So, you would ned to adjust the URL or your configuration accordingly.
