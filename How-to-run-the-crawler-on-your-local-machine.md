@@ -21,7 +21,7 @@
 7. To start the crawler, run from within the crawler directory:
 
    ```console
-   node local-crawler.js
+   node local-crawler.js -d
    ```
 
    If you receive the error `WebDriverError: Process unexpectedly closed with status 0`, update Firefox Nightly to the latest version.
