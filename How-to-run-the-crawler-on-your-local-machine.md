@@ -27,8 +27,8 @@
    ```console
    node local-crawler.js -w
    ```
-   If you receive the error `WebDriverError: Process unexpectedly closed with status 0`, update Firefox Nightly to the latest version.
-   If you receive the error "Error: Could not locate Firefox on the current system" then find the location of the firefox binary, the default locations can be found in the [official Firefox documentation](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions#:~:text=of%20Firefox%20are%3A-,System,-Default%20location), and run:
+   - If you receive the error `WebDriverError: Process unexpectedly closed with status 0`, update Firefox Nightly to the latest version.
+   - If you receive the error "Error: Could not locate Firefox on the current system" then find the location of the firefox binary, the default locations can be found in the [official Firefox documentation](https://developer.mozilla.org/en-US/docs/Web/WebDriver/Capabilities/firefoxOptions#:~:text=of%20Firefox%20are%3A-,System,-Default%20location), and run:
    ```console
    node local-crawler.js -bin /path/to/firefox
    ```
