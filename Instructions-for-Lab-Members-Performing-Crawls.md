@@ -8,7 +8,7 @@ This page provides guidance for running and saving data from a crawl of our full
 
    <img width="600" alt="Screenshot 2024-02-06 at 8 42 38 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/d16d478a-a9d0-46c5-b7e1-fae21ea9c148">
 
-4. The VPN is on and connected to an LA IP address.
+4. If you are crawling for a location different from yours, the VPN is on and connected to an IP address of that location.
 5. The extension's xpi file is updated to the most recent version.
 6. The Mac's display settings ensure that the display won't turn off:
 
