@@ -10,15 +10,15 @@
 
 4. Open sites.csv and enter the URLs of the sites you want to analyze in the first column. Some examples are included in the file.
 
-5. Ensure Firefox Nightly is installed on your computer per the [official Firefox documentation](https://www.mozilla.org/en-US/firefox/channel/desktop/). Depending on where you install it, you may need to change the location of your Firefox Nightly installation in the [crawler](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/selenium-optmeowt-crawler/local-crawler.js). Navigate to line 38 and change change the value following `.setBinary` to Nightly's executable path on your machine. 
+5. Ensure Firefox Nightly is installed on your computer per the [official Firefox documentation](https://www.mozilla.org/en-US/firefox/channel/desktop/). Depending on where you install it, you may need to change the location of your Firefox Nightly installation in the [Crawler](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/selenium-optmeowt-crawler/local-crawler.js). Navigate to line 38 and change change the value following `.setBinary` to Nightly's executable path on your machine. 
 
-6. Install the crawler's dependencies by running from within the [crawler directory](https://github.com/privacy-tech-lab/gpc-web-crawler/tree/main/selenium-optmeowt-crawler):
+6. Install the Crawler's dependencies by running from within the [Crawler directory](https://github.com/privacy-tech-lab/gpc-web-crawler/tree/main/selenium-optmeowt-crawler):
 
    ```console
    npm install
    ```
 
-7. To start the crawler, run from within the crawler directory:
+7. To start the Crawler, run from within the Crawler directory:
    - For macs:
    ```console
    node local-crawler.js -m
