@@ -35,4 +35,4 @@ If you don't want to use the debugging table, run the rest api with the usual co
 node index.js 
 ```
 
-Your choice to use or not use the debugging table will not influence the performance of the crawler.
+Your choice to use or not use the debugging table will not influence the performance of the Crawler.
