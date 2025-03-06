@@ -1,39 +1,55 @@
-This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. Performing a full crawl consists of three main stages:
-1. Crawling `crawl-set-pt1.csv` - `crawl-set-pt8.csv` (our crawl set divided into 8 batches)
-2. Creating and crawling `redo-sites.csv` (which you create based on these results). The full crawl process i
-3. Parsing the data and saving it to Google Drive.
-In what follows, we will articulate the steps involved in each stage.
+This page provides guidance for running and saving data from a crawl of our complete 11,708-site dataset. Performing a full crawl involves three main stages:
 
-## Crawling the 8 full batches
+- Crawling `crawl-set-pt1.csv` through `crawl-set-pt8.csv` (our crawl set divided into 8 batches)
+- Creating and crawling `redo-sites.csv` (which you'll generate based on the initial crawl results)
+- Parsing the crawled data and saving it to Google Drive
 
-2. The REST API is started with the `debug` table on.
-3. The `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom).
+Below, we outline the steps involved in each stage.
 
-   <img width="600" alt="Screenshot 2024-02-06 at 8 42 38 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/d16d478a-a9d0-46c5-b7e1-fae21ea9c148">
+## Crawling the First 8 Batches
 
-4. If you are crawling for a location different from yours, the VPN is on and connected to an IP address of that location.
-5. The extension's xpi file is updated to the most recent version.
-6. The Mac's display settings ensure that the display won't turn off:
+1. **Initial Steps**:  
+   Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
+   - **Docker and Repository Installation**  
+      If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
 
-   <img width="600" alt="Screenshot 2024-02-06 at 8 41 30 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/3395dd3b-7443-4fcd-b57d-62b64c5c1e38">
+      - Install Docker Desktop.
+      - Authenticate Docker.
+      - Clone the repository.
+2. **Navigate to the directory**:  
+   In your Terminal, navigate to the `gpc-web-crawler` directory.
 
-7. Everything is cleared from the error-logging folder (this isn't mandatory, just convenient to know which screenshots are from the current crawl. `error-logging.json` will be overwritten anyways).
+3. **Clean the Directory**  
+   Remove previous crawl outputs if present:
+      ```bash
+      rm -rf crawl_results
+      ```
 
-## Saving crawl data when crawling our 8-batch dataset:
+4. **Check Docker stack status**:  
+   Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
+   ```bash
+   make check-if-up
+   ```
+   - If the command prints `true` (the stack is running), run `make stop` to shut down the compose stack.
+   - If it prints `false` (the stack is not running), proceed to the next step.
 
-1. Create a folder to hold all crawl data. For example, our December crawl data folder was called Crawl_Data_Dec_2023.
-1. Inside that folder, create a folder to hold the data for each batch. For example, the first batch's folder should be named pt1.
-3. After that batch is finished, save analysis data, debugging data, error-logging folder, and terminal output. The following are examples for naming the first batch:
-   - Saving analysis data: load http://localhost:8080/analysis. Select all data with ctrl-a. Save it to the pt1 folder using ctrl-s. It must be named `analysis-pt1.json`.
-   - Saving debugging data: load http://localhost:8080/debug. Save it to the pt1 folder using ctrl-s. For consistency, name it `debug-pt1.json`
-   - Saving error-logging folder: Leave all names as they are and copy the error-logging folder into the pt1 folder.
-   - Saving terminal output: name it `Terminal Saved Output-pt1.txt`. We need this to determine the total crawl duration.
+5. **Run batches 1 through 8**:  
+   For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
+   1. Run:
+      ```bash
+      make start
+      ```
+   2. When prompted for a number between 1 and 8, enter your chosen batch number (`n`).
+   3. Once the crawl is complete, shut down the compose stack:
+      ```bash
+      make stop
+      ```
+6. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
+7. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
-   The general folder setup should look like this:
+## Creating and crawling redo sites:
+After completing the initial crawl of the 8 batches, the next step is to identify and crawl the redo sites. "Redo sites" are those that previously resulted in an error due to their subdomain structure. For these sites, we attempt the crawl again without their subdomains.
 
-   <img width="473" alt="Screenshot 2024-02-12 at 2 44 54 PM" src="https://github.com/privacy-tech-lab/gpc-web-crawler/assets/40359590/328308e0-b10d-4eb2-b837-d8afc9a9a0aa">
-
-4. Upload all crawl data to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing) in Google drive, either incrementally as each batch finishes or all at the end. Keep the file structure created here. 
 5. After the 8 batches are done, the redo sites need to be identified and run. (redo sites are sites that had an error and a subdomain. We redo those sites without the subdomain). The [following colab](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link) will identify those sites (modify path1 to be the path to the new data). Two files will be created: `redo-sites.csv` and `redo-original-sites.csv`; the first contains the sites you will crawl again (i.e., without the subdomains), and the second contains the same sites but with their subdomains (used to identify the exact sites later). Put both of these files into the equivalent of Crawl_Data_Dec_2023 in the drive.
 6. Crawl `redo-sites.csv`, and save the usual data, substituting redo in for pt1 in folder and file names. The redo data will override the initially collected data in the analysis colab.
 7. Run the `well-known-collection.py` script as described [in the readme](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md) to collect the well-known data.
