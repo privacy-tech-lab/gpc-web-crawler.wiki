@@ -37,25 +37,59 @@ Below, we outline the steps involved in each stage.
    For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
    1. Run:
       ```bash
-      make start
+      make start-debug
       ```
    2. When prompted for a number between 1 and 8, enter your chosen batch number (`n`).
    3. Once the crawl is complete, shut down the compose stack:
       ```bash
       make stop
       ```
-6. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
-7. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
+6. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command:
+```bash
+./merge_well_known_data.sh
+```
+7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
+8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
-## Creating and crawling redo sites:
-After completing the initial crawl of the 8 batches, the next step is to identify and crawl the redo sites. "Redo sites" are those that previously resulted in an error due to their subdomain structure. For these sites, we attempt the crawl again without their subdomains.
+## Identifying and Crawling Redo Sites
 
-5. After the 8 batches are done, the redo sites need to be identified and run. (redo sites are sites that had an error and a subdomain. We redo those sites without the subdomain). The [following colab](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link) will identify those sites (modify path1 to be the path to the new data). Two files will be created: `redo-sites.csv` and `redo-original-sites.csv`; the first contains the sites you will crawl again (i.e., without the subdomains), and the second contains the same sites but with their subdomains (used to identify the exact sites later). Put both of these files into the equivalent of Crawl_Data_Dec_2023 in the drive.
-6. Crawl `redo-sites.csv`, and save the usual data, substituting redo in for pt1 in folder and file names. The redo data will override the initially collected data in the analysis colab.
-7. Run the `well-known-collection.py` script as described [in the readme](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md) to collect the well-known data.
-8. Create a well-known folder in the equivalent of Crawl_Data_Dec_2023 in the drive. Put the `well-known-data.csv` and `well-known-errors.json` output files into this folder. Save the terminal output as `Terminal Saved Output-wellknown.txt` and put it into this folder.
+After completing the initial crawl of the 8 batches, the next stage involves identifying and crawling the "redo sites." Redo sites are those that failed during the initial crawl due to issues with their subdomains. These sites will be recrawled without their subdomains.
 
-   When in doubt, follow the file structure from previous crawls. All data and analysis code can be found [here in the drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=sharing).
+To complete this stage:
+
+1. Open the [following Colab notebook](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link).
+
+2. Update the variable `path1` in the notebook to reference your most recent crawl dataset.
+
+3. Execute the notebook to produce the following files:
+   - `redo-sites.csv`: Lists sites requiring a second crawl (with subdomains removed).
+   - `redo-original.csv`: Stores the original URLs (including subdomains) for reference.
+
+4. Upload both `redo-sites.csv` and `redo-original.csv` into a folder named similarly to `Crawl_Data_Mon_Year` (corresponding to the month and year of your crawl) within the designated Google Drive directory.
+
+5. In your Terminal, navigate to the `gpc-web-crawler` directory.
+
+6.
+   Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
+   ```bash
+   make check-if-up
+   ```
+   - If the command prints `true` (the stack is running), run `make stop` to shut down the compose stack.
+   - If it prints `false` (the stack is not running), proceed to the next step.
+
+7. Update the contents of `selenium-optmeowt-crawler/crawl-sets/sites.csv` with the contents of `redo-sites.csv`
+
+8. Run a custom batch on the list of redo-sites:
+   1. Run:
+      ```bash
+      make custom
+      ```
+   3. Once the crawl is complete, shut down the compose stack:
+      ```bash
+      make stop
+      ```
+9. In the newly created `crawl_results` folder, find the folder prefixed `CUSTOMCRAWL` and rename it to `redo`.
+10. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
 
 ## Parsing/analyzing crawl data:
 
@@ -73,10 +107,6 @@ After the full crawl is done and the data is saved in the correct format, parse 
 - `similarweb`: A folder of our analysis that process the SimilarWeb data and determine what Tranco rank would have sufficient traffic to be subject to the CCPA.
 - `GPC_Detection_Performance`: A folder of ground truth data collection on validation sets of sites for verifyiing the USPS and GPP strings via the USPAPI value, OptanonConsent cookie, and GPP string value, each before and after sending a GPC signal.
 - `Processing_Analysis_Data`: A folder that has all the colabs for parsing, processing and analyzing the crawl results and the figures created from the analysis.
-
-## What to do if a crawl fails in the middle:
-
-If a crawl fails in the middle of a batch (i.e., completely stops running), just restart from where it left off. This means change the following line in local-crawler.js `for (let site_id in sites) {` to `for (let site_id = x; site_id < sites.length; site_id++){ //replace x with the site_id you want + 1`. You can determine the last input site id by looking in the analysis database and start after that one. Before you start crawling again, rename the existing `error-logging.json` to any other file name. Otherwise, you will lose all errors up until the crawl failed; these errors are necessary for parsing in the colabs. (error-logging.json is overwritten with the error object stored in local-crawler.js every time there is an error). After the whole batch has successfully completed, manually merge the error json files so that all errors for the batch are in `error-logging.json`.
 
 ## General info about data analysis in the colabs:
 
