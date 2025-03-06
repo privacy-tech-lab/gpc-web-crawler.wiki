@@ -4,7 +4,7 @@ This page provides guidance for running and saving data from a crawl of our full
 3. Parsing the data and saving it to Google Drive.
 In what follows, we will articulate the steps involved in each stage.
 
-## :
+## Crawling the 8 full batches
 
 2. The REST API is started with the `debug` table on.
 3. The `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom).
