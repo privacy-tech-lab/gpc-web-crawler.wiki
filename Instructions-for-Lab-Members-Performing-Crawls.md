@@ -1,8 +1,11 @@
-This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. Performing a full crawl consists of crawling `crawl-set-pt1.csv` - `crawl-set-pt8.csv` (our crawl set divided into 8 batches), `redo-sites.csv` (which you create based on these results), and collecting the well-known data using the [well-known-collection.py](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/selenium-optmeowt-crawler/well-known-collection.py) python script.
+This page provides guidance for running and saving data from a crawl of our full 11,708-site dataset. Performing a full crawl consists of three main stages:
+1. Crawling `crawl-set-pt1.csv` - `crawl-set-pt8.csv` (our crawl set divided into 8 batches)
+2. Creating and crawling `redo-sites.csv` (which you create based on these results). The full crawl process i
+3. Parsing the data and saving it to Google Drive.
+In what follows, we will articulate the steps involved in each stage.
 
-## A list of things to check before starting a batch of the full crawl:
+## :
 
-1. The correct crawl sites csv file name is in local-crawler.js line 12 (i.e., make sure you are crawling the right sites).
 2. The REST API is started with the `debug` table on.
 3. The `entries` and `debug` tables are cleared (do this in phpmyadmin by navigating to Operations and selecting TRUNCATE at the very bottom).
 
