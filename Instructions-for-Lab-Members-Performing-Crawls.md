@@ -8,33 +8,28 @@ Below, we outline the steps involved in each stage.
 
 ## Crawling the First 8 Batches
 
-1. **Initial Steps**:  
-   Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
+1. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
    - **Docker and Repository Installation**  
       If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
 
       - Install Docker Desktop.
       - Authenticate Docker.
       - Clone the repository.
-2. **Navigate to the directory**:  
-   In your Terminal, navigate to the `gpc-web-crawler` directory.
+2. In your Terminal, navigate to the `gpc-web-crawler` directory.
 
-3. **Clean the Directory**  
-   Remove previous crawl outputs if present:
+3. Remove previous crawl outputs if present:
       ```bash
       rm -rf crawl_results
       ```
 
-4. **Check Docker stack status**:  
-   Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
+4. Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
    ```bash
    make check-if-up
    ```
    - If the command prints `true` (the stack is running), run `make stop` to shut down the compose stack.
    - If it prints `false` (the stack is not running), proceed to the next step.
 
-5. **Run batches 1 through 8**:  
-   For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
+5. For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
    1. Run:
       ```bash
       make start-debug
