@@ -9,8 +9,7 @@ Below, we outline the steps involved in each stage.
 ## Crawling the First 8 Batches
 
 1. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
-   - **Docker and Repository Installation**  
-      If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
+   - If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
 
       - Install Docker Desktop.
       - Authenticate Docker.
