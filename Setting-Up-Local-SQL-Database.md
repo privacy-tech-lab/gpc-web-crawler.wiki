@@ -1,3 +1,5 @@
+**Note**: We Dockerized our Crawler. Please follow the instructions in the readme to set up the [Crawler with Docker](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development). The following instructions are for setting up our Crawler pre-Dockerization, which is deprecated. You can find the files of the pre-dockerized crawler in the [June 2024 release](https://github.com/privacy-tech-lab/gpc-web-crawler/releases/tag/V2.0.3), for which these instructions apply. 
+
 ## 1. Install and Configure XAMPP
 
 Install xampp from here: https://sourceforge.net/projects/xampp/files/XAMPP%20Mac%20OS%20X/8.0.2/. After installing, there will be xampp folder in your Applications. Open xamppfiles folder, and find the manager-osx file of type application. Open it and start MySQL database and Apache Web Server under manage servers. 
