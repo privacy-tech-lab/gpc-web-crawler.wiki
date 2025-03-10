@@ -1,3 +1,5 @@
+**Note**: We Dockerized our Crawler. Please follow the instructions in the readme to set up the [Crawler with Docker](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development). The following instructions are for setting up our Crawler pre-Dockerization, which is deprecated. You can find the files of the pre-dockerized crawler in the [June 2024 release](https://github.com/privacy-tech-lab/gpc-web-crawler/releases/tag/V2.0.3), for which these instructions apply. 
+
 1. Navigate to the `rest-api` folder, and run
 
    ```console
