@@ -97,18 +97,32 @@ After the full crawl is done and the data is saved in the correct format, parse 
 5. On the single running session, hit the camera all the way on the left.
 6. When prompted for a password, enter `secret`.
 
-## [Google Drive Web_Crawler](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories and files: 
+## Accuracy Check Protocol 
 
-- `crawl-set-pt1.csv/` -- `crawl-set-pt8.csv/`: Files of 8 batches of crawl set.
-- `Crawl_Data_Month_Year_` (e.g., Crawl_Data_April_2024): Folders of the result of our past crawls.
-- `Crawl_Data`: A file that compiles all the Crawl Data accumulated over the series of crawls (a compiled version of the `Crawl_Data_Month_Year_`).
-- `sites_with_GPP` :  A file that collates all the sites with GPP (as of December 2023); this analysis is now reflected as statistics as a figure in `Processing_Analysis_Data`.
-- `Ad_Network_Analysis`: A file that has the result of the manual analysis of up to 70 ad networks' privacy policies.
-- `Web_Crawl_Domains_2023`: A file that has a collation of detailed information regarding sites in our crawl set (i.e., their ad networks, contact information, Tranco ranks).
-- `Collecting_Sites_To_Crawl`: A folder with files that explain and justify our methodology and process of the collection of sites to crawl ([ReadMe](https://docs.google.com/document/d/1MpixNs2A9kxtbEDWE6sAgagknOjIt6TfRTMRAiGsh9k/edit?usp=sharing) and [Methodology](https://docs.google.com/document/d/1pflk5ledbwyBheqYFDn0pzi01uc-SMGzonUAV378Hts/edit?usp=sharing)).
-- `similarweb`: A folder of our analysis that process the SimilarWeb data and determine what Tranco rank would have sufficient traffic to be subject to the CCPA.
-- `GPC_Detection_Performance`: A folder of ground truth data collection on validation sets of sites for verifyiing the USPS and GPP strings via the USPAPI value, OptanonConsent cookie, and GPP string value, each before and after sending a GPC signal.
-- `Processing_Analysis_Data`: A folder that has all the colabs for parsing, processing and analyzing the crawl results and the figures created from the analysis.
+### Random Selection Sample of Sites
+We choose random sample of sites from our batches using [Google Apps Script](https://script.google.com/u/0/home/projects/1d3Y6KMDDV3pq_sTNGundnJ7OnzkJTq6CVJFpPvNR6EaUpPAXSSeZvvOz). The script focuses on relevant columns of interest (uspapi, usp cookies, OptanonConsent, gpp, usps, Well-known, gpp_version, etc...) and checks if a row has valid non-null data in at least one of these columns. For each column of interest, 5 random rows with valid data are selected and added to an output sheet titled "Accuracy Review" for manual ground truth analysis.
+
+### Setting up VNC for accuracy check: 
+1. To ensure the possibility of a manual check while the crawl is running, we need a VNC interface that would be smooth. While Selenium Grid is an accessible and friendly VNC for the viewing of the crawler, We found TigerVNC to offer a better option for manual verification involving accessing the cookie storage and putting commands on the console. 
+2. Download the [self-contained binaries for TigerVNC](https://github.com/TigerVNC/tigervnc/releases) appropriate to your local device. 
+3. Update the compose.yaml file in the codebase to add the port 5900:5900 for the crawl_browser and delete the line 
+`environment: - SE_START_VNC=false`. These changes ensure that the VNC would be accessible and visible; it will look like this in the end: 
+<img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
+
+### Accuracy Check Methodology
+1. Increase Timeout in the webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
+2. Load set of custom sites to crawl to sites.csv. Tip: do the accuracy check in batches of 5 sites given the relatively slow interface of the VNC
+3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development)
+4. Open TigerVNC app on your local device and follow the steps to see the crawler browser. Please note that instead of `localhost:4444`, the VNC server inputted in TigerVNC should be `localhost:5900`
+5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Network Monitor and (2) calling the USPAPI from the Web Console
+6. Determine the GPP String value by calling the GPP CMPAPI from the Web Console
+7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Network Monitor
+8. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
+9. After gpc signal is detected, repeat steps 4-7 for values after gpc
+
+## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
+For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
+
 
 ## General info about data analysis in the colabs:
 
