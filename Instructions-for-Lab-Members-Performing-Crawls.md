@@ -93,6 +93,7 @@ After the full crawl is done and the data is saved in the correct format, parse 
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
 2. Start the crawler.
 3. In your browser, navigate to the Selenium Grid Hub located at `localhost:4444`. You should see a page that looks like this:
+![image](https://github.com/user-attachments/assets/0b75474a-3b84-4243-b1eb-1a9a115deb22)
 4. Hit sessions on the left of the screen.
 5. On the single running session, hit the camera all the way on the left.
 6. When prompted for a password, enter `secret`.
