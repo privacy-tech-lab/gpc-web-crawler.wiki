@@ -100,6 +100,10 @@ After the full crawl is done and the data is saved in the correct format, parse 
 
 ## Accuracy Check Protocol 
 
+### High-level accuracy check system: We will be conducting accuracy check once every few months alternating between the three different locations (Colorado, Connecticut & California). Since we are crawling three different locations using the same crawler and with the same methodology, one location chosen for an accuracy check would suffice as our general goal is to confirm whether our crawler is working as expected. 
+
+Additional Note: While our goal is to confirm the validity and consistency of the data acquired from both the crawler and manual check at the same time, should we find an error that could fall under any of the category [here](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#types-of-errors-that-may-be-logged), we should note down the error statement and include it in our codebase so that it will be flagged as an error appropriately in the following automated crawl.
+
 ### Random Selection Sample of Sites
 We choose random sample of sites from our batches using [Google Apps Script](https://script.google.com/u/0/home/projects/1d3Y6KMDDV3pq_sTNGundnJ7OnzkJTq6CVJFpPvNR6EaUpPAXSSeZvvOz). The script focuses on relevant columns of interest (uspapi, usp cookies, OptanonConsent, gpp, usps, Well-known, gpp_version, etc...) and checks if a row has valid non-null data in at least one of these columns. For each column of interest, 5 random rows with valid data are selected and added to an output sheet titled "Accuracy Review" for manual ground truth analysis.
 
@@ -118,8 +122,8 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Network Monitor and (2) calling the USPAPI from the Web Console
 6. Determine the GPP String value by calling the GPP CMPAPI from the Web Console
 7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Network Monitor
-8. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
-9. After gpc signal is detected, repeat steps 4-7 for values after gpc
+8. After gpc signal is detected, repeat steps 4-7 for values after gpc
+9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
 For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
