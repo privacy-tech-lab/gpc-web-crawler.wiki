@@ -106,9 +106,9 @@ After a full crawl, we also want to publish a new image to the container reposit
    ```
    This will push the images to the Github container registry with a tag value of "latest".
 
-5. In your browser, navigate to https://github.com/orgs/privacy-tech-lab/packages
+5. In your browser, navigate to https://github.com/orgs/privacy-tech-lab/packages.
 
-6. For every package, click the three buttons circled in the following image
+6. For every package, click the three buttons circled in the following image:
    ![Screenshot 2025-04-17 184758](https://github.com/user-attachments/assets/4358a283-dc6e-4e6f-8109-7a420022696f)
 
 7. Copy the value of `sha256` and save it somewhere.
