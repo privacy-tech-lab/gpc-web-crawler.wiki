@@ -91,7 +91,35 @@ After the full crawl is done and the data is saved in the correct format, parse 
 
 ## Creating a new release
 After a full crawl, we also want to publish a new image to the container repository and create a new release for the crawl. To do so, see the following steps:
-1. If you haven't already, create a PAT with with write:packages permission here: 
+1. If you haven't already, create a PAT with with write:packages permission here: https://github.com/settings/tokens/new?type=classic. Make sure to save the token when you create it, you can only view it once.
+2. Open a new terminal
+3. In the `gpc-web-crawler` root directory, run the following command, replacing `YOUR_PAT` with the access token from step 1 and `YOUR_GITHUB_USERNAME` with your Github username.:
+```
+echo YOUR_PAT | docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
+```
+4. Run the following commands:
+```
+docker compose build
+docker compose push
+```
+This will push the images to the Github container registry with a tag value of "latest".
+5. In your browser, navigate to https://github.com/orgs/privacy-tech-lab/packages
+
+6. For every package, click the three buttons circled in the following image
+![Screenshot 2025-04-17 184758](https://github.com/user-attachments/assets/4358a283-dc6e-4e6f-8109-7a420022696f)
+
+7. Copy the value of `sha256` and save it somewhere
+8. Write the changelog of the release normally. At the end, include the following lines:
+```
+To pull the exact image versions used in this release:
+
+docker pull ghcr.io/privacy-tech-lab/crawl-driver@sha256:<SHA256 PLACEHOLDER>
+docker pull ghcr.io/privacy-tech-lab/well-known-crawl@sha256:<SHA256 PLACEHOLDER>
+docker pull ghcr.io/privacy-tech-lab/rest-api@sha256:<SHA256 PLACEHOLDER>
+docker pull ghcr.io/privacy-tech-lab/mariadb-custom@sha256:<SHA256 PLACEHOLDER>
+```
+Make sure to replace the SHA256 placeholder with the value you found in step 7 for the specific image.
+9. Publish the release
 ## How to see the crawler browser
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
 2. Start the crawler.
