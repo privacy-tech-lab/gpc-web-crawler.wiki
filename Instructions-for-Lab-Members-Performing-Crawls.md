@@ -82,7 +82,9 @@ To complete this stage:
       ```bash
       make stop
       ```
+
 9. In the newly created `crawl_results` folder, find the folder prefixed `CUSTOMCRAWL` and rename it to `redo`.
+
 10. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
 
 ## Parsing/analyzing crawl data:
