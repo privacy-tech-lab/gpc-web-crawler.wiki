@@ -93,7 +93,7 @@ After the full crawl is done and the data is saved in the correct format, parse 
 
 ## Creating a new release
 After a full crawl, we also want to publish a new image to the container repository and create a new release for the crawl. To do so, see the following steps:
-1. If you haven't already, create a PAT with with write:packages permission here: https://github.com/settings/tokens/new?type=classic. Make sure to save the token when you create it, you can only view it once.
+1. If you haven't already, create a Personal Access Token (PAT) with write:packages permission here: https://github.com/settings/tokens/new?type=classic. Make sure to save the token when you create it, you can only view it once.
 2. Open a new terminal.
 3. In the `gpc-web-crawler` root directory, run the following command, replacing `YOUR_PAT` with the access token from step 1 and `YOUR_GITHUB_USERNAME` with your Github username:
    ```
