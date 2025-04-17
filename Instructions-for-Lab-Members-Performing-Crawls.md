@@ -122,6 +122,7 @@ docker pull ghcr.io/privacy-tech-lab/mariadb-custom@sha256:<SHA256 PLACEHOLDER>
 ```
 Make sure to replace the SHA256 placeholder with the value you found in step 7 for the specific image.
 
+
 9. Publish the release
 ## How to see the crawler browser
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
