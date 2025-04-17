@@ -15,7 +15,7 @@ The main components of the crawler correspond to individual Docker services defi
 4. **`well_known_crawl`** is a final service that runs after the main crawl is complete - when the `crawl_driver` container shuts down.  
    After the main crawl completes, a separate container (`well_known_crawl`) runs to probe `.well-known/gpc.json` files across domains.
 
-## Q2 How do the containers "talk" to eachother?
+## Q2 How do the containers "talk" to each other?
 In the `compose.yml` file, we define a shared network called `mariadb_network`:
 
 ```yaml
