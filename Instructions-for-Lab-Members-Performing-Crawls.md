@@ -89,6 +89,9 @@ To complete this stage:
 
 After the full crawl is done and the data is saved in the correct format, parse the data using [this colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). The parsed data will appear in [this google sheet](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing). Graphs for that month can be created by running [this colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link). Graphs comparing data from multiple crawls can be created using [this colab](https://colab.research.google.com/drive/1wiSRCBXstgzePLBCZ7sEWnbxdkBA_b3T?usp=sharing). Figures are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link). [This colab](https://colab.research.google.com/drive/12e87xF7nPhIRE-JR4zAcNaWR88Yutv9Q?usp=sharing) serves as a library for the other colabs. 
 
+## Creating a new release
+After a full crawl, we also want to publish a new image to the container repository and create a new release for the crawl. To do so, see the following steps:
+1. If you haven't already, create a PAT with with write:packages permission here: 
 ## How to see the crawler browser
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
 2. Start the crawler.
