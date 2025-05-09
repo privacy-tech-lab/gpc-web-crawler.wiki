@@ -142,7 +142,14 @@ We will be conducting accuracy check once every few months alternating between t
 Additional Note: While our goal is to confirm the validity and consistency of the data acquired from both the crawler and manual check at the same time, should we find an error that could fall under any of the category [here](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#types-of-errors-that-may-be-logged), we should note down the error statement and include it in our codebase so that it will be flagged as an error appropriately in the following automated crawl.
 
 ### Random Selection Sample of Sites
-We choose random sample of sites from our batches using [Google Apps Script](https://script.google.com/u/0/home/projects/1d3Y6KMDDV3pq_sTNGundnJ7OnzkJTq6CVJFpPvNR6EaUpPAXSSeZvvOz). The script focuses on relevant columns of interest (uspapi, usp cookies, OptanonConsent, gpp, usps, Well-known, gpp_version, etc...) and checks if a row has valid non-null data in at least one of these columns. For each column of interest, 5 random rows with valid data are selected and added to an output sheet titled "Accuracy Review" for manual ground truth analysis.
+We choose random sample of sites from our batches using [Google Apps Script](https://script.google.com/u/0/home/projects/1d3Y6KMDDV3pq_sTNGundnJ7OnzkJTq6CVJFpPvNR6EaUpPAXSSeZvvOz). The script focuses on relevant columns of interest (uspapi, usp cookies, OptanonConsent, gpp, usps, Well-known, gpp_version, etc...) and checks if a row has valid non-null data in at least one of these columns. For each column of interest, 5 random rows with valid data are selected and added to an output sheet titled "Accuracy Review" for manual ground truth analysis. In order to generate a sample of random sites, follow the steps below:
+
+1. Navigate to the relevant Google Sheet in the [Overall Crawl Results Folder](https://drive.google.com/drive/u/0/folders/1Li5Ixlv3V8XrVYDK91Txag56Cun6tQ4j) of the Google Drive for the desired crawl location.
+2. Select the sheet tab corresponding to the month you want to evaluate.
+3. Run the attached Google App Script function called `selectRandomSites` for that months tab to generate a random sample of sites.
+   - To run the App Script, navigate to Extensions/AppScript in the Tool Bar at the top of the sheet and then select run.
+4. After running the script, it will output a test list of sampled sites to the [Web Crawler Accuracy Overtime](https://docs.google.com/spreadsheets/d/1ZNE0hywsv-rVlcgsFpEgwta5d2Mmx5ik4DWxAvTaNFM/edit?gid=1030654467#gid=1030654467) sheet in the Google Drive.
+
 
 ### Setting up VNC for accuracy check: 
 1. To ensure the possibility of a manual check while the crawl is running, we need a VNC interface that would be smooth. While Selenium Grid is an accessible and friendly VNC for the viewing of the crawler, We found TigerVNC to offer a better option for manual verification involving accessing the cookie storage and putting commands on the console. 
@@ -152,7 +159,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 <img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
 
 ### Accuracy Check Methodology
-1. Increase Timeout in the webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
+1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
 2. Load set of custom sites to crawl to sites.csv. Tip: do the accuracy check in batches of 5 sites given the relatively slow interface of the VNC
 3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development)
 4. Open TigerVNC app on your local device and follow the steps to see the crawler browser. Please note that instead of `localhost:4444`, the VNC server inputted in TigerVNC should be `localhost:5900`
