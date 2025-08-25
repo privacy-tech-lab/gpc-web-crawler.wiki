@@ -89,7 +89,19 @@ To complete this stage:
 
 ## Parsing/analyzing crawl data:
 
-After the full crawl is done and the data is saved in the correct format, parse the data into a google sheet by using the [Parse_Data_For_Google_Sheet colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). The parsed data will appear in the appropriate state sheet such as [Crawl_Data_CA] (https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing) for example. Graphs for that month can be created by running the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link). Use the data created by these crawls to create figures comparing data from multiple crawls in [this folder](https://drive.google.com/drive/folders/1h8u0WESqjx2GRziLSgD4REmh-vJYi7S_?usp=share_link). Figures created from collars are are automatically saved to [this folder] (https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link). The [Processing_Analysis_Data colab](https://colab.research.google.com/drive/12e87xF7nPhIRE-JR4zAcNaWR88Yutv9Q?usp=sharing) serves as a library for the other colabs. 
+After completing all crawl batches including the redo crawls, you may now move on to post processing the data.
+
+1. Begin by parsing the crawl data into the appropriate state google sheet (for example see [Crawl_Data_CA](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing)) by using the [Parse_Data_For_Google_Sheet colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). Edit the crawl_time, sheet_name, and data_path to define the month and state of the new crawl. Also create a new empty tab in appropriate state google sheet with the name of the monthyear of the crawl. Then run the colab and the sheet should be populated with all the crawl data.
+
+2. Now, create graphs for the new data by opening the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), updating the sheet_name and data_path to the sheet you just created in and running the colab. Figures created from this colab are are automatically saved to [this folder] (https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link).
+
+3. Once you have run the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), scroll to the bottom where the figures are displayed. Note that there are 2 versions of all of the figures, take the results from the FIRST non-duplicate figures by scrolling to the top of the graphs displayed, and use the numerical data to manually plug in to the spreadsheets found in [this folder](https://drive.google.com/drive/folders/1h8u0WESqjx2GRziLSgD4REmh-vJYi7S_?usp=share_link), this will create figures comparing the results across all crawl months.
+
+4. Now, open the [Non_Compliance_Colab](https://colab.research.google.com/drive/184MxRTgsQ-9OkJKmP422drHs_aSsgboX?usp=share_link) and update the crawl_state and date variables. Run this colab to create a tab titled PotentiallyNonCompliantSites<date>. To see the criteria of what makes a site potentially not compliant, open the [Classifications_of_Compliance sheet](https://docs.google.com/spreadsheets/d/1cB-Y2W46tn7orDs7EcZ7neWzjVYEpIQHjCw_p8YSa0Y/edit?usp=sharing).
+
+5. Finally, open the [Null_Sites_Detection colab](https://colab.research.google.com/drive/1WuA77h6mdpL9cCOPl-Qq2x--BF9qmDI1?usp=share_link) and update the crawl_state and date variables, then run the colab to generate a tab titled NullSites<date> that have no indication of gpc implementation.
+
+Note: The [Processing_Analysis_Data colab](https://colab.research.google.com/drive/12e87xF7nPhIRE-JR4zAcNaWR88Yutv9Q?usp=sharing) serves as a library for the other colabs. 
 
 ## Creating a new release
 After a full crawl, we also want to publish a new image to the container repository and create a new release for the crawl. To do so, see the following steps:
