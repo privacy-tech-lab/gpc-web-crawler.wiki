@@ -8,6 +8,13 @@ Below, we outline the steps involved in each stage.
 
 ## Crawling the First 8 Batches
 
+0. Set the [Mullvad VPN](https://mullvad.net/en) to the appropriate location you wish to crawl for:
+- For CA crawls we set the location to Los Angeles, California.
+- For CO crawls we set the location to Denver, Colorado.
+- For NJ crawls we set the location to Secaucus, New Jersey.
+- For CT crawls we either preform the crawl from Wesleyan University, or use the Wesleyan VPN
+
+
 1. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
    - If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
 
