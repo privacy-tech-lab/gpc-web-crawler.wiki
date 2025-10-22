@@ -187,6 +187,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Network Monitor
 8. After gpc signal is detected, repeat steps 4-7 for values after gpc
 9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
+10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (the comparison should be on live crawl data – not on crawl data from when the original crawl was conducted)
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
 For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
