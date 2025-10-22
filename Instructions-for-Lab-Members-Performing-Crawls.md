@@ -156,7 +156,7 @@ After a full crawl, we also want to publish a new image to the container reposit
 ## Accuracy Check Protocol 
 
 ### High-level accuracy check system: 
-We will be conducting accuracy check once every few months alternating between the three different locations (Colorado, Connecticut & California). Since we are crawling three different locations using the same crawler and with the same methodology, one location chosen for an accuracy check would suffice as our general goal is to confirm whether our crawler is working as expected. 
+We will be conducting accuracy check once every few months alternating between the three different locations (Colorado, Connecticut, California, New Jersey, ...). Since we are crawling three different locations using the same crawler and with the same methodology, one location chosen for an accuracy check would suffice as our general goal is to confirm whether our crawler is working as expected. 
 
 Additional Note: While our goal is to confirm the validity and consistency of the data acquired from both the crawler and manual check at the same time, should we find an error that could fall under any of the category [here](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#types-of-errors-that-may-be-logged), we should note down the error statement and include it in our codebase so that it will be flagged as an error appropriately in the following automated crawl.
 
