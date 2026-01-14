@@ -52,6 +52,8 @@ Below, we outline the steps involved in each stage.
 7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
+Alternatively, you may create a `Crawl_Data_Mon_Year` folder in the Web Crawler folder and upload each batch as you complete it, instead of uploading all of them at once.
+
 ## Identifying and Crawling Redo Sites
 
 After completing the initial crawl of the 8 batches, the next stage involves identifying and crawling the "redo sites." Redo sites are those that failed during the initial crawl due to issues with their subdomains. These sites will be recrawled without their subdomains.
