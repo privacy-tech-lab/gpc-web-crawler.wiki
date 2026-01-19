@@ -55,7 +55,7 @@ Below, we outline the steps involved in each stage.
 ```bash
 ./merge_well_known_data.sh
 ```
-Note: To run this command, you should relocate batch 1's `well-known-data.csv` from `Extra` to the batch folder, as it was originally placed. After running the command, you may place it back into `Extra`. This is because the script tries to locate /pt1/well-known-data.csv for batch 1, but /Extra/well-known-data.csv for batches 2-8.
+Note: To run this command, you should relocate batch 1's `well-known-data.csv` from `Extra` to the batch folder, as it was originally placed. After running the command, you may place it back into `Extra`. This is because the script tries to locate `pt1/well-known-data.csv` for batch 1, but `Extra/well-known-data.csv` for batches 2-8.
 
 7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
