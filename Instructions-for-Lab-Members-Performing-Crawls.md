@@ -45,10 +45,18 @@ Below, we outline the steps involved in each stage.
       ```bash
       make stop
       ```
+   4. Inside the `crawl_results` folder, find the corresponding batch folder for the crawl you just performed. Locate `analysis.json` and `debug.json`, and affix the batch number to their name. ie, `analysis.json` should be renamed to `analysis-pt1.json`, and `debug.json` to `debug-pt1.json` for batch 1.
+   5. Save the terminal output as a text file, named similarly to `Terminal Saved Output-pt1.txt`, to the batch folder, affixing the batch number as before.
+   6. Create a new folder entitled `Extra` inside the batch folder, and move `well-known-data.csv` and `well-known-errors.json` into this folder.
+   7. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
+   8. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
+
 6. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command:
 ```bash
 ./merge_well_known_data.sh
 ```
+Note: To run this command, you should relocate batch 1's `well-known-data.csv` from `Extra` to the batch folder, as it was originally placed. After running the command, you may place it back into `Extra`
+
 7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
@@ -94,7 +102,9 @@ To complete this stage:
 
 9. In the newly created `crawl_results` folder, find the folder prefixed `CUSTOMCRAWL` and rename it to `redo`.
 
-10. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
+10. As for the other batches 1-8, create the `Extra` folder, move files around, save outputs, and rename files appropriately. Instead of affixing the batch number, affix `-redo`. ie, rename `analysis.json` to `analysis-redo.json`
+
+11. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
 
 ## Parsing/analyzing crawl data:
 
