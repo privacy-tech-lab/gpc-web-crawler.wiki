@@ -51,7 +51,7 @@ Below, we outline the steps involved in each stage.
    7. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
    8. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
 
-6. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command:
+6. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command, and rename its folder from `well-known` to `Extra`
 ```bash
 ./merge_well_known_data.sh
 ```
