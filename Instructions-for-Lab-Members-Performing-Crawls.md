@@ -120,8 +120,6 @@ After completing all crawl batches including the redo crawls, you may now move o
 <img width="724" height="301" alt="Screenshot 2026-02-05 at 2 26 35 PM" src="https://github.com/user-attachments/assets/c36aff1a-e8ae-473c-a2fd-159b95550f89" />
 <img width="539" height="48" alt="Screenshot 2026-02-05 at 2 24 14 PM" src="https://github.com/user-attachments/assets/a0314fdb-f06c-4298-92c8-040a04a0ebcd" />
 
-
-
 5. Now, open the [Non_Compliance_Colab](https://colab.research.google.com/drive/184MxRTgsQ-9OkJKmP422drHs_aSsgboX?usp=share_link) and update the crawl_state and date variables. Run this colab to create a tab titled PotentiallyNonCompliantSites<date>. To see the criteria of what makes a site potentially not compliant, open the [Classifications_of_Compliance sheet](https://docs.google.com/spreadsheets/d/1cB-Y2W46tn7orDs7EcZ7neWzjVYEpIQHjCw_p8YSa0Y/edit?usp=sharing).
 
 6. Open the [Null_Sites_Detection colab](https://colab.research.google.com/drive/1WuA77h6mdpL9cCOPl-Qq2x--BF9qmDI1?usp=share_link) and update the crawl_state and date variables, then run the colab to generate a tab titled NullSites<date> that have no indication of gpc implementation.
@@ -168,7 +166,7 @@ After a full crawl, we also want to publish a new image to the container reposit
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
 2. Start the crawler.
 3. In your browser, navigate to the Selenium Grid Hub located at `localhost:4444`. You should see a page that looks like this:
-![image](https://github.com/user-attachments/assets/0b75474a-3b84-4243-b1eb-1a9a115deb22)
+   ![image](https://github.com/user-attachments/assets/0b75474a-3b84-4243-b1eb-1a9a115deb22)
 4. Hit sessions on the left of the screen.
 5. On the single running session, hit the camera all the way on the left.
 6. When prompted for a password, enter `secret`.
@@ -189,13 +187,12 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
    - To run the App Script, navigate to Extensions/AppScript in the Tool Bar at the top of the sheet and then select run.
 4. After running the script, it will output a test list of sampled sites to the [Web Crawler Accuracy Overtime](https://docs.google.com/spreadsheets/d/1ZNE0hywsv-rVlcgsFpEgwta5d2Mmx5ik4DWxAvTaNFM/edit?gid=1030654467#gid=1030654467) sheet in the Google Drive.
 
-
 ### Setting up VNC for accuracy check: 
 1. To ensure the possibility of a manual check while the crawl is running, we need a VNC interface that would be smooth. While Selenium Grid is an accessible and friendly VNC for the viewing of the crawler, We found TigerVNC to offer a better option for manual verification involving accessing the cookie storage and putting commands on the console. 
 2. Download the [self-contained binaries for TigerVNC](https://github.com/TigerVNC/tigervnc/releases) appropriate to your local device. 
 3. Update the compose.yaml file in the codebase to add the port 5900:5900 for the crawl_browser and delete the line 
 `environment: - SE_START_VNC=false`. These changes ensure that the VNC would be accessible and visible; it will look like this in the end: 
-<img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
+   <img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
 
 ### Accuracy Check Methodology
 1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
@@ -219,7 +216,6 @@ __gpp('ping', (data, success) => { console.log(data, success); });
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
 For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
-
 
 ## General info about data analysis in the colabs:
 
