@@ -117,6 +117,7 @@ After completing all crawl batches including the redo crawls, you may now move o
 3. Now, create graphs for the new data by opening the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), updating the sheet_name and data_path to the sheet you just created in and running the colab. Figures created from this colab are are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link).
 
 4. Once you have run the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), scroll to the bottom where the figures are displayed. Note that there are 2 versions of all of the figures, take the results from the FIRST non-duplicate figures by scrolling to the top of the graphs displayed, and use the numerical data to manually plug in to the spreadsheets found in [this folder](https://drive.google.com/drive/folders/1h8u0WESqjx2GRziLSgD4REmh-vJYi7S_?usp=share_link), this will create figures comparing the results across all crawl months. For example, on the following chart of the Monthly_Data_Analysis Colab for California, you would plug in the data to the SaleOptOut sheet of the CA_Figures_Over_Time Google Sheet, adding two new rows (for before and after) like this:
+
    <img width="724" height="301" alt="Screenshot 2026-02-05 at 2 26 35 PM" src="https://github.com/user-attachments/assets/c36aff1a-e8ae-473c-a2fd-159b95550f89" />
    <img width="539" height="48" alt="Screenshot 2026-02-05 at 2 24 14 PM" src="https://github.com/user-attachments/assets/a0314fdb-f06c-4298-92c8-040a04a0ebcd" />
 
@@ -172,6 +173,8 @@ After a full crawl, we also want to publish a new image to the container reposit
 6. When prompted for a password, enter `secret`.
 
 ## Accuracy Check Protocol 
+
+**IMPORTANT NOTE**: The accuracy check compares what the crawler reports vs the manual observation of the **SAME DATA INSTANCE**. You crawl one site and manually check whether the results the crawler reports is what you see in the data. The accuracy check does **NOT** involve any existing results from our regular crawls because over time a website may change its settings. There may also be some non-determinism, e.g., some site elements appear in one site load but not in another. That is why we have to perform the accuracy check for a site **FOR THE SAME SITE LOAD**.
 
 ### High-level accuracy check system: 
 We will be conducting accuracy check once every few months alternating between the three different locations (Colorado, Connecticut, California, New Jersey, ...). Since we are crawling three different locations using the same crawler and with the same methodology, one location chosen for an accuracy check would suffice as our general goal is to confirm whether our crawler is working as expected. 
