@@ -216,6 +216,9 @@ __uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
 ```
 __gpp('ping', (data, success) => { console.log(data, success); });
 ```
+```
+__gpp('getGPPData', (data, success) => { console.log(data, success); });
+```
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
 For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
