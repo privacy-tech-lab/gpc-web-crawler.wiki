@@ -191,7 +191,8 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 2. Select the sheet tab corresponding to the month you want to evaluate.
 3. Run the attached Google App Script function called `selectRandomSites` for that months tab to generate a random sample of sites.
    - To run the App Script, navigate to Extensions/AppScript in the Tool Bar at the top of the sheet and then select run.
-4. After running the script, it will output a test list of sampled sites to the [Web Crawler Accuracy Overtime](https://docs.google.com/spreadsheets/d/1ZNE0hywsv-rVlcgsFpEgwta5d2Mmx5ik4DWxAvTaNFM/edit?gid=1030654467#gid=1030654467) sheet in the Google Drive.
+4. After running the script, it will output a test list of sampled sites to the [Accuracy Review](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?gid=1551438094#gid=1551438094) tab. Copy those sites into a new tab in the [Web Crawler Accuracy Overtime](https://docs.google.com/spreadsheets/d/1ZNE0hywsv-rVlcgsFpEgwta5d2Mmx5ik4DWxAvTaNFM/edit?gid=1030654467#gid=1030654467) sheet in the Google Drive.
+   - Note: Delete the Accuracy Review tab after you copy the site list to Web Crawler Accuracy Overtime
 
 ### Setting up VNC for accuracy check: 
 1. To ensure the possibility of a manual check while the crawl is running, we need a VNC interface that would be smooth. While Selenium Grid is an accessible and friendly VNC for the viewing of the crawler, We found TigerVNC to offer a better option for manual verification involving accessing the cookie storage and putting commands on the console. 
