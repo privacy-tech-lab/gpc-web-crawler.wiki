@@ -211,7 +211,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Network Monitor
 8. After gpc signal is detected, repeat steps 4-7 for values after gpc
 9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
-10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (**the comparison should be on live crawl data** – not on crawl data from when the original crawl was conducted)
+10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (**the comparison should be on live crawl data** – not on crawl data from when the original crawl was conducted, so you should be comparing the results that appear in this analysis.json versus the manual values you got in 5-8)
 
 You will need the following commands to copy within the TigerVNC:
 ```
