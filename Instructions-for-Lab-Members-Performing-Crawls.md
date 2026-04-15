@@ -8,11 +8,10 @@ Below, we outline the steps involved in each stage.
 
 ## Crawling the First 8 Batches
 
-0. Set the [Private Internet Access VPN](https://www.privateinternetaccess.com/) to the appropriate location you wish to crawl for:
-- For CA crawls we set the location to US California.
-- For CO crawls we set the location to US Denver.
-- For NJ crawls we set the location to US East (which is based in NJ).
-- For OR crawls we set the location to US Oregon.
+0. Set the [Mullvad VPN](https://mullvad.net/en) to the appropriate location you wish to crawl for:
+- For CA crawls we set the location to Los Angeles, California.
+- For CO crawls we set the location to Denver, Colorado.
+- For NJ crawls we set the location to Secaucus, New Jersey.
 - For CT crawls we perform the crawl from Wesleyan University's campus (if we are not on campus, we use the [Wesleyan VPN](https://wesleyanedu.service-now.com/sp?id=kb_article_view&sysparm_article=KB0011325)).
 
 
