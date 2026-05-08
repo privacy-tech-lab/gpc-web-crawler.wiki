@@ -68,19 +68,24 @@ After completing the initial crawl of the 8 batches, the next stage involves ide
 
 To complete this stage:
 
-1. Open the [following Colab notebook](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link).
+1. Go into your google drive and access 'MyDrive'. Verify that that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from 'MyDrive'. If it isn't the Colab notebook will not work and you must first perform the following steps:
+   - Find the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) either by clicking the hyperlink or looking inside 'Shared with me'
+   - Right click on the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr), click on 'Organize', and then click on 'Add shortcut' 
+   - Navigate to 'All locations', click on 'MyDrive', and finally click 'Add'.
 
-2. Update the variable `path1` in the notebook to reference your most recent crawl dataset.
+2. Open the [following Colab notebook](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link).
 
-3. Execute the notebook to produce the following files:
+3. Update the variable `path1` in the notebook to reference your most recent crawl dataset.
+
+4. Execute the notebook to produce the following files:
    - `redo-sites.csv`: Lists sites requiring a second crawl (with subdomains removed).
    - `redo-original.csv`: Stores the original URLs (including subdomains) for reference.
 
-4. Upload both `redo-sites.csv` and `redo-original.csv` into a folder named similarly to `Crawl_Data_Mon_Year` (corresponding to the month and year of your crawl) within the designated Google Drive directory.
+5. Upload both `redo-sites.csv` and `redo-original.csv` into a folder named similarly to `Crawl_Data_Mon_Year` (corresponding to the month and year of your crawl) within the designated Google Drive directory.
 
-5. In your Terminal, navigate to the `gpc-web-crawler` directory.
+6. In your Terminal, navigate to the `gpc-web-crawler` directory.
 
-6.
+7.
    Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
    ```bash
    make check-if-up
@@ -88,9 +93,9 @@ To complete this stage:
    - If the command prints `true` (the stack is running), run `make stop` to shut down the compose stack.
    - If it prints `false` (the stack is not running), proceed to the next step.
 
-7. Update the contents of `selenium-optmeowt-crawler/crawl-sets/sites.csv` with the contents of `redo-sites.csv`
+8. Update the contents of `selenium-optmeowt-crawler/crawl-sets/sites.csv` with the contents of `redo-sites.csv`
 
-8. Run a custom batch on the list of redo-sites:
+9. Run a custom batch on the list of redo-sites:
    1. Run:
       ```bash
       make custom
@@ -100,26 +105,28 @@ To complete this stage:
       make stop
       ```
 
-9. In the newly created `crawl_results` folder, find the folder prefixed `CUSTOMCRAWL` and rename it to `redo`.
+10. In the newly created `crawl_results` folder, find the folder prefixed `CUSTOMCRAWL` and rename it to `redo`.
 
-10. As for the other batches 1-8, create the `Extra` folder, move files around, save outputs, and rename files appropriately. Instead of affixing the batch number, affix `-redo`. ie, rename `analysis.json` to `analysis-redo.json`
+11. As for the other batches 1-8, create the `Extra` folder, move files around, save outputs, and rename files appropriately. Instead of affixing the batch number, affix `-redo`. ie, rename `analysis.json` to `analysis-redo.json`
 
-11. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
+12. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
 
 ## Parsing/analyzing crawl data:
 
 After completing all crawl batches including the redo crawls, you may now move on to post processing the data.
 
-1. Begin by parsing the crawl data into the appropriate state google sheet (for example see [Crawl_Data_CA](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing)) by using the [Parse_Data_For_Google_Sheet colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). Edit the crawl_time, sheet_name, and data_path to define the month and state of the new crawl. Also create a new empty tab in appropriate state google sheet with the name of the monthyear of the crawl (This must match the sheet_name variable). Then run the colab and the sheet should be populated with all the crawl data.
+1. Make sure that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from 'MyDrive'. If it isn't, follow the instructions under Step 1 of 'Identifying and Crawling Redo Sites'.
 
-2. Now, create graphs for the new data by opening the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), updating the sheet_name and data_path to the sheet you just created in and running the colab. Figures created from this colab are are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link).
+2. Begin by parsing the crawl data into the appropriate state google sheet (for example see [Crawl_Data_CA](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing)) by using the [Parse_Data_For_Google_Sheet colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). Edit the crawl_time, sheet_name, and data_path to define the month and state of the new crawl. Also create a new empty tab in appropriate state google sheet with the name of the monthyear of the crawl (This must match the sheet_name variable). Then run the colab and the sheet should be populated with all the crawl data.
 
-3. Once you have run the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), scroll to the bottom where the figures are displayed. Note that there are 2 versions of all of the figures, take the results from the FIRST non-duplicate figures by scrolling to the top of the graphs displayed, and use the numerical data to manually plug in to the spreadsheets found in [this folder](https://drive.google.com/drive/folders/1h8u0WESqjx2GRziLSgD4REmh-vJYi7S_?usp=share_link), this will create figures comparing the results across all crawl months. For example, on the following chart of the Monthly_Data_Analysis Colab for California, you would plug in the data to the SaleOptOut sheet of the CA_Figures_Over_Time Google Sheet, adding two new rows (for before and after) like this:
+3. Now, create graphs for the new data by opening the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), updating the sheet_name and data_path to the sheet you just created in and running the colab. Figures created from this colab are are automatically saved to [this folder](https://drive.google.com/drive/folders/1xPtZGu-rXlXfv3AD6giJezaNRgXRGRs_?usp=drive_link).
+
+4. Once you have run the [Monthly_Data_Analysis colab](https://colab.research.google.com/drive/17lW63ZBBFwozuMQ3TmzVXQNZFwGQwmot?usp=drive_link), scroll to the bottom where the figures are displayed. Note that there are 2 versions of all of the figures, take the results from the FIRST non-duplicate figures by scrolling to the top of the graphs displayed, and use the numerical data to manually plug in to the spreadsheets found in [this folder](https://drive.google.com/drive/folders/1h8u0WESqjx2GRziLSgD4REmh-vJYi7S_?usp=share_link), this will create figures comparing the results across all crawl months. For example, on the following chart of the Monthly_Data_Analysis Colab for California, you would plug in the data to the SaleOptOut sheet of the CA_Figures_Over_Time Google Sheet, adding two new rows (for before and after) like this:
 
    <img width="724" height="301" alt="Screenshot 2026-02-05 at 2 26 35 PM" src="https://github.com/user-attachments/assets/c36aff1a-e8ae-473c-a2fd-159b95550f89" />
    <img width="539" height="48" alt="Screenshot 2026-02-05 at 2 24 14 PM" src="https://github.com/user-attachments/assets/a0314fdb-f06c-4298-92c8-040a04a0ebcd" />
 
-4. Inside of the `Crawl_Data_<state>` sheet, populate the BlankCellsCount and Counts tabs, and then copy these values into the `<state>_Figures_Over_Time` tabs. 
+5. Inside of the `Crawl_Data_<state>` sheet, populate the BlankCellsCount and Counts tabs, and then copy these values into the `<state>_Figures_Over_Time` tabs. 
    1. For BlankCellsCount, add an extra row, and populate it following the previous pattern. You should use the equations `=COUNTBLANK('<monthYear>'!1:11709)` for column B, `=COUNTBLANK('<monthYear>'!M1:M11710)` for column C, and `=COUNTBLANK(<monthYear>!N1:N11709)` for column D, where `<monthYear>` is the tab name for the data you're adding. Then, make sure to update the equations in the totals row such that they include this new data in their calculation.
    2. For the Counts tab, fill in a new row at the bottom, continuing the previous pattern. You'll use the following general format of equation `=COUNTIF('NonCompliantSites<monthYear>'!reasonsColumn>, "*<applicable reason>s*")`. To be clear, `'NonCompliantSites<monthYear>'` refers to a tab inside the sheet. For an example of how this equation is used, column D, corresponding to Invalid_uspapi, should read `=COUNTIF(NonCompliantSites<monthYear>!P:P, "*Invalid_uspapi*")`. Small note: after the August 2025 crawl, the Reasons_Non_Compliant column has changed from O to P, since Tranco ranks were added into the data at column O. This is why the column referenced in the equation is different for crawls pre-Jan2026.
    3. Once you have all the new data filled out, navigate to the corresponding `<state>_Figures_Over_Time` sheet, and locate the similarly named tabs in there entitled BlankCellsCount and Counts. Manually copy the new data over into these tabs.
