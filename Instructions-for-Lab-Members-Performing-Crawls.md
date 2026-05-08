@@ -68,10 +68,10 @@ After completing the initial crawl of the 8 batches, the next stage involves ide
 
 To complete this stage:
 
-1. Go into your google drive and access 'MyDrive'. Verify that that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from 'MyDrive'. If it isn't the Colab notebook will not work and you must first perform the following steps:
-   - Find the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) either by clicking the hyperlink or looking inside 'Shared with me'
-   - Right click on the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr), click on 'Organize', and then click on 'Add shortcut' 
-   - Navigate to 'All locations', click on 'MyDrive', and finally click 'Add'.
+1. Go into your google drive and access `MyDrive`. Verify that that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from `MyDrive`. If it isn't, the Colab notebook will not work and you must first perform the following steps:
+   - Find the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) either by clicking the hyperlink or looking inside `Shared with me`
+   - Right click on the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr), click on `Organize`, and then click on `Add shortcut` 
+   - Navigate to `All locations`, click on `MyDrive`, and finally click `Add`.
 
 2. Open the [following Colab notebook](https://colab.research.google.com/drive/1VimzKijxJ_K-EE4POkWS3XUHSimeMRde?ouid=101816896699583089244&usp=drive_link).
 
@@ -115,7 +115,7 @@ To complete this stage:
 
 After completing all crawl batches including the redo crawls, you may now move on to post processing the data.
 
-1. Make sure that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from 'MyDrive'. If it isn't, follow the instructions under Step 1 of 'Identifying and Crawling Redo Sites'.
+1. Make sure that the [GPC folder](https://drive.google.com/drive/folders/1JGILzKsKkbYq8NgpmDy7XQYYRjqttdvr) is accessible from `MyDrive`. If it isn't, follow the instructions under Step 1 of `Identifying and Crawling Redo Sites`.
 
 2. Begin by parsing the crawl data into the appropriate state google sheet (for example see [Crawl_Data_CA](https://docs.google.com/spreadsheets/d/1xDz4RS5tlWBmAS33xVEOk2rqtc21lSkdInRv9J02ZFs/edit?usp=sharing)) by using the [Parse_Data_For_Google_Sheet colab](https://colab.research.google.com/drive/1EL8JJVcWl2BkY_ht2aDfgTWPw4MkRU34?usp=drive_link). Edit the crawl_time, sheet_name, and data_path to define the month and state of the new crawl. Also create a new empty tab in appropriate state google sheet with the name of the monthyear of the crawl (This must match the sheet_name variable). Then run the colab and the sheet should be populated with all the crawl data.
 
