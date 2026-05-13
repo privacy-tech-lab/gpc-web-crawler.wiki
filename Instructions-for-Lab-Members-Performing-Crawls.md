@@ -204,7 +204,11 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 ### Accuracy Check Methodology
 1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
 2. Load subset of custom sites to crawl to sites.csv. IMPORTANT: do the accuracy check in batches of ~5 sites given the relatively slow interface of the VNC.
-3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development)
+3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development). Importantly, ensure before every crawl you run 
+```bash
+make stop && make clean
+make custom
+```
 4. Open TigerVNC app on your local device and follow the steps to see the crawler browser. Please note that instead of `localhost:4444`, the VNC server inputted in TigerVNC should be `localhost:5900`. Connect with the password 'secret' if prompted.
 5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Inspect site Storage Tab and (2) calling the USPAPI from the Web Console
 6. Determine the GPP String value by calling the GPP CMPAPI from the Web Console
