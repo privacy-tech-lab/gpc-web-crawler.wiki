@@ -203,17 +203,18 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 
 ### Accuracy Check Methodology
 1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
-2. Load set of custom sites to crawl to sites.csv. Tip: do the accuracy check in batches of 5 sites given the relatively slow interface of the VNC
+2. Load subset of custom sites to crawl to sites.csv. IMPORTANT: do the accuracy check in batches of ~5 sites given the relatively slow interface of the VNC.
 3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development)
 4. Open TigerVNC app on your local device and follow the steps to see the crawler browser. Please note that instead of `localhost:4444`, the VNC server inputted in TigerVNC should be `localhost:5900`. Connect with the password 'secret' if prompted.
-5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Network Monitor and (2) calling the USPAPI from the Web Console
+5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Inspect site Storage Tab and (2) calling the USPAPI from the Web Console
 6. Determine the GPP String value by calling the GPP CMPAPI from the Web Console
-7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Network Monitor
+7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Storage Tab
 8. After gpc signal is detected, repeat steps 4-7 for values after gpc
 9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
 10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (**the comparison should be on live crawl data** – not on crawl data from when the original crawl was conducted, so you should be comparing the results that appear in this analysis.json versus the manual values you got in 5-8)
 
 You will need the following commands to copy within the TigerVNC:
+(You can go to https://www.ambrosevannier.com/gpccode.html in order to copy the commands over easily. Ensure you type 'allow pasting' into console after you try to paste for the first time)
 ```
 __uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
 ```
