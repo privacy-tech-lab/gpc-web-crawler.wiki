@@ -202,6 +202,21 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
    <img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
 
 ### Accuracy Check Methodology
+You will need the following commands to copy within the TigerVNC:
+(Open a new tab and visit https://www.ambrosevannier.com/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). Note that keybind copy and paste shortcuts do not work on TigerVNC and you will need to right-click on highlighted text to copy and paste. Ensure you type 'allow pasting' into console after you try pasting for the first time)
+```
+__uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
+```
+```
+__gpp('ping', (data, success) => { console.log(data, success); });
+```
+```
+__gpp('getGPPData', (data, success) => { console.log(data, success); });
+```
+Pressing the up arrow while typing into the console will cycle through previous commands. This is the recommended method of interacting with the console after the above commands have all been pasted. Additionally, adjusting the filters in the top right of the console tab to only show "Logs" addresses situations where a website's debug messages obscure the output of the pasted commands. 
+
+Given the short time for gathering data before the gpc signal + refresh, it is recommended to screen capture or use a physical log to quickly record values. In the event that not all of the data was collected in a single attempt, the missing data must be obtained by crawling the website again. The following directions should be followed for every crawl:
+
 1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
 2. Load subset of custom sites to crawl to sites.csv. IMPORTANT: do the accuracy check in batches of ~5 sites given the relatively slow interface of the VNC.
 3. Start the crawler following the steps outlined in the [ReadMe](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development). Importantly, ensure before every crawl you run 
@@ -213,21 +228,10 @@ make custom
 5. Determine the value of the US Privacy String Value by (1) checking the site's cookies via the Inspect site Storage Tab and (2) calling the USPAPI from the Web Console
 6. Determine the GPP String value by calling the GPP CMPAPI from the Web Console
 7. Determine OneTrust’s OptanonConsent cookie value by checking the site’s cookies via the Storage Tab
-8. After gpc signal is detected, repeat steps 4-7 for values after gpc
+8. After a few seconds, the crawler will send a gpc signal and the site will refresh. Repeat steps 4-7 and log these values under their "after gpc" variants. If any of the console commands return `undefined` or `Uncaught ReferenceError: "command" is not defined`, that is to be logged as a null value. Similarly, Cookies are given a null value if the website doesn't list them in the storage tab. Otherwise, the output should be recorded as it is presented. 
 9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
 10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (**the comparison should be on live crawl data** – not on crawl data from when the original crawl was conducted, so you should be comparing the results that appear in this analysis.json versus the manual values you got in 5-8)
 
-You will need the following commands to copy within the TigerVNC:
-(You can go to https://www.ambrosevannier.com/gpccode.html in order to copy the commands over easily. Ensure you type 'allow pasting' into console after you try to paste for the first time)
-```
-__uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
-```
-```
-__gpp('ping', (data, success) => { console.log(data, success); });
-```
-```
-__gpp('getGPPData', (data, success) => { console.log(data, success); });
-```
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
 For detailed information about the folders and files, please check out the Google Drive [ReadMe](https://docs.google.com/document/d/1C85ZZRmqWh08p_1WKckUBpcCQkq5ceKUTn5K52Z7huw/edit?usp=sharing)
