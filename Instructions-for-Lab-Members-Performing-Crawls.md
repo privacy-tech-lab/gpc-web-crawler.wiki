@@ -196,7 +196,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 
 ### Accuracy Check Methodology
 You will need the following commands to copy within the TigerVNC:
-(Open a new tab and visit https://www.ambrosevannier.com/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). Note that keybind copy and paste shortcuts do not work on TigerVNC and you will need to right-click on highlighted text to copy and paste. Ensure you type 'allow pasting' into console after you try pasting for the first time)
+To do so, open a new tab and visit https://www.ambrosevannier.com/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). If on mac, make sure to use "control" instead of "command" when copy and pasting. Alternatively, the text can be highlighted and right-clicked the achieve the same effect. Ensure you type 'allow pasting' into console after you try pasting for the first time)
 ```
 __uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
 ```
@@ -206,7 +206,9 @@ __gpp('ping', (data, success) => { console.log(data, success); });
 ```
 __gpp('getGPPData', (data, success) => { console.log(data, success); });
 ```
-Pressing the up arrow while typing into the console will cycle through previous commands. This is the recommended method of interacting with the console after the above commands have all been pasted. Additionally, adjusting the filters in the top right of the console tab to only show "Logs" addresses situations where a website's debug messages obscure the output of the pasted commands. 
+Pressing the up arrow while typing into the console will cycle through previous commands. This is the recommended method of interacting with the console after the above commands have all been pasted. Additionally, adjusting the filters in the top right of the console tab to only show "Logs" addresses most situations where a website's debug messages obscure the output of the pasted commands. 
+
+While adjusting the filters as described above is advised, please do not use the "filter output" textbox at the top of the console. While filtering for "__" will successfully filter out all irrelevant debug messages, it also occasionally hides the output of the console commands, resulting in an incorrectly-assigned NULL value. 
 
 Given the short time for gathering data before the gpc signal + refresh, it is recommended to screen capture or use a physical log to quickly record values. In the event that not all of the data was collected in a single attempt, the missing data must be obtained by crawling the website again. The following directions should be followed for every crawl:
 
