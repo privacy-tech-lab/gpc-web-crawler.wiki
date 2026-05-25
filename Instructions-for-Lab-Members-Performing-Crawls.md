@@ -195,7 +195,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
    <img width="988" alt="Screenshot 2025-03-21 at 6 12 37 PM" src="https://github.com/user-attachments/assets/d9d7cc40-be07-4099-820f-f43c454973ab" />
 
 ### Accuracy Check Methodology
-You will need the following commands to copy within the TigerVNC:
+You will need the following commands to copy within TigerVNC:
 To do so, open a new tab and visit https://www.ambrosevannier.com/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). If on mac, make sure to use "control" instead of "command" when copy and pasting. Alternatively, the text can be highlighted and right-clicked the achieve the same effect. Ensure you type 'allow pasting' into console after you try pasting for the first time)
 ```
 __uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
@@ -210,7 +210,7 @@ Pressing the up arrow while typing into the console will cycle through previous 
 
 While adjusting the filters as described above is advised, please do not use the "filter output" textbox at the top of the console. While filtering for "__" will successfully filter out all irrelevant debug messages, it also occasionally hides the output of the console commands, resulting in an incorrectly-assigned NULL value. 
 
-Given the short time for gathering data before the gpc signal + refresh, it is recommended to screen capture or use a physical log to quickly record values. In the event that not all of the data was collected in a single attempt, the missing data must be obtained by crawling the website again. The following directions should be followed for every crawl:
+Given the short time for gathering data before the gpc signal + refresh, it is recommended to screen recording or use a physical log to quickly record values. In the event that not all of the data was collected in a single attempt, the missing data must be obtained by crawling the website again. The following directions should be followed for every crawl:
 
 1. Increase Timeout in line 63 of webcrawler.js to 120000 or 180000 to allow time for manually writing the commands in the console before and after gpc signal is detected 
 2. Load subset of custom sites to crawl to sites.csv. IMPORTANT: do the accuracy check in batches of ~5 sites given the relatively slow interface of the VNC.
@@ -226,6 +226,8 @@ make custom
 8. After a few seconds, the crawler will send a gpc signal and the site will refresh. Repeat steps 4-7 and log these values under their "after gpc" variants. If any of the console commands return `undefined` or `Uncaught ReferenceError: "command" is not defined`, that is to be logged as a null value. Similarly, Cookies are given a null value if the website doesn't list them in the storage tab. Otherwise, the output should be recorded as it is presented. 
 9. Determine .Well-known value by appending /.well-known/gpc.json to the URL path
 10. After the crawler has completely visited the sites in sites.csv, check that the data from steps 5-8 for each website matches the data in crawl_results/analysis.json (**the comparison should be on live crawl data** – not on crawl data from when the original crawl was conducted, so you should be comparing the results that appear in this analysis.json versus the manual values you got in 5-8)
+
+If the manually collected values differ from what the crawler reports, we must determine whether that discrepancy arose from user error or from the crawler itself. While the methodology described above produces accurate results for most sites, there are cases where it proves insufficient. [Issue #269](https://github.com/privacy-tech-lab/gpc-web-crawler/issues/269?utm_source=chatgpt.com), for example, documents a website for which the above console commands were ineffective, and required looking at the website's local storage. In such edge cases, a thorough ad-hoc investigation beyond the standard procedure is necessary for assessing the web crawler's accuracy.
 
 
 ## [Google Drive](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z) directories: 
