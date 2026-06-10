@@ -196,7 +196,7 @@ We choose random sample of sites from our batches using [Google Apps Script](htt
 
 ### Accuracy Check Methodology
 You will need the following commands to copy within TigerVNC:
-To do so, open a new tab and visit https://www.ambrosevannier.com/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). If on mac, make sure to use "control" instead of "command" when copy and pasting. Alternatively, the text can be highlighted and right-clicked the achieve the same effect. Ensure you type 'allow pasting' into console after you try pasting for the first time)
+To do so, open a new tab and visit https://privacytechlab.org/gpccode.html to copy the commands over easily (it can alternatively be included as the first site on the custom crawl list). If on mac, make sure to use "control" instead of "command" when copy and pasting. Alternatively, the text can be highlighted and right-clicked the achieve the same effect. Ensure you type 'allow pasting' into console after you try pasting for the first time)
 ```
 __uspapi('getUSPData', 1, (data) => { console.log("USP Data: ", data); });
 ```
