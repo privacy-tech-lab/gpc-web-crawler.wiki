@@ -111,7 +111,7 @@ To complete this stage:
 
 12. Upload the newly renamed folder `redo` to `Crawl_Data_Mon_Year`.
 
-## Parsing/analyzing crawl data:
+## Post Processing the Crawl Data:
 
 After completing all crawl batches including the redo crawls, you may now move on to post processing the data.
 
