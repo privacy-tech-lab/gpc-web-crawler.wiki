@@ -1,4 +1,4 @@
-Our Crawler is developed using Selenium. We use a Selenium built-in function `driver.installAddon(PATH_TO_EXTENSION)` to install our analysis extension on the automated browser. This function only takes an Firefox add-on in [xpi format](https://www.lifewire.com/xpi-file-2622582). To pack the extension into xpi format, follow the below instructions precisely:
+Our Crawler is developed using Selenium. We use a Selenium built-in function `driver.installAddon(PATH_TO_EXTENSION)` to install our analysis extension on the automated browser. This function only takes an Firefox add-on in [xpi format](https://www.lifewire.com/xpi-file-2622582). Every time you make edits to the crawler code, you must repackage the extension into XPI format. To pack the extension into XPI format, follow the below instructions precisely:
 
 0. Node.js v22 or higher and npm must be installed.
 
