@@ -134,20 +134,22 @@ After a full crawl, we also want to publish a new image to the container reposit
    ```
    echo YOUR_PAT | docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
    ```
-4. Run the following commands:
+4. Follow the instructions to [Pack Extension in XPI Format](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Pack-Extension-in-XPI-Format)
+
+5. Run the following commands:
    ```
    docker compose build
    docker compose push
    ```
    This will push the images to the Github container registry with a tag value of "latest".
 
-5. In your browser, navigate to https://github.com/orgs/privacy-tech-lab/packages.
+6. In your browser, navigate to https://github.com/orgs/privacy-tech-lab/packages.
 
-6. For every package, click the three buttons circled in the following image:
+7. For every package, click the three buttons circled in the following image:
    ![Screenshot 2025-04-17 184758](https://github.com/user-attachments/assets/4358a283-dc6e-4e6f-8109-7a420022696f)
 
-7. Copy the value of `sha256` and save it somewhere.
-8. Write the changelog of the release normally. At the end, include the following lines:
+8. Copy the value of `sha256` and save it somewhere.
+9. Write the changelog of the release normally. At the end, include the following lines:
    ```
    To pull the exact image versions used in this release:
 
@@ -158,7 +160,7 @@ After a full crawl, we also want to publish a new image to the container reposit
    ```
    Make sure to replace the SHA256 placeholder with the value you found in step 7 for the specific image.
 
-9. Publish the release.
+10. Publish the release.
 
 ## How to see the crawler browser
 1. Delete lines `115` and `116` in `compose.yaml`. These lines start the crawl_browser with VNC mode off, effectively mirroring a headless crawler.
