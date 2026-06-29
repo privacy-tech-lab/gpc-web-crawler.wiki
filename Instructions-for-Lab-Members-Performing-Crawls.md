@@ -47,7 +47,7 @@ Below, we outline the steps involved in each stage.
       ```
    4. Inside the `crawl_results` folder, find the corresponding batch folder for the crawl you just performed. Locate `analysis.json` and `debug.json`, and affix the batch number to their name. ie, `analysis.json` should be renamed to `analysis-pt1.json`, and `debug.json` to `debug-pt1.json` for batch 1.
    5. Save the terminal output as a text file, named similarly to `Terminal Saved Output-pt1.txt`, to the batch folder, affixing the batch number as before.
-   6. Create a new folder entitled `Extra` inside the batch folder, and move `well-known-data.csv` and `well-known-errors.json` into this folder. Sometimes, these files don't appear. If this is the case, you should redo the crawl. We also have a [dedicated well-known/gpc.json Python Script](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#82-well-knowngpcjson-python-script) to only perform a .well-known crawl. However, for data consistency, we have done a full redo crawl in the past. A possible remedy for repeated non-generation issues is restarting your computer and using a new terminal. Please also note that `well-known-errors.json` is not generated immediately after the crawler finishes gathering data and it can take up to 10 minutes to appear in the batch folder.
+   6. Open the batch folder, and move `well-known-data.csv` and `well-known-errors.json` into the folder entitled `Extra`. Sometimes, these files don't appear. If this is the case, you should redo the crawl. We also have a [dedicated well-known/gpc.json Python Script](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#82-well-knowngpcjson-python-script) to only perform a .well-known crawl. However, for data consistency, we have done a full redo crawl in the past. A possible remedy for repeated non-generation issues is restarting your computer and using a new terminal. Please also note that `well-known-errors.json` is not generated immediately after the crawler finishes gathering data and it can take up to 10 minutes to appear in the batch folder.
    7. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
    8. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
 
@@ -55,7 +55,6 @@ Below, we outline the steps involved in each stage.
 ```bash
 ./merge_well_known_data.sh
 ```
-Note: To run this command, you should relocate batch 1's `well-known-data.csv` from `Extra` to the batch folder, as it was originally placed. After running the command, you may place it back into `Extra`. This is because the script tries to locate `pt1/well-known-data.csv` for batch 1, but `Extra/well-known-data.csv` for batches 2-8.
 
 7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
