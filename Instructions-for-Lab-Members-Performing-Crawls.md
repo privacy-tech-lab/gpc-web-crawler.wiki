@@ -244,7 +244,7 @@ The GPP String encoding/decoding process is described by the IAB [here](https://
 
 ## Updating the Crawler:
 
-If you make a change to the crawler code, you must [re-package the Extension in XPI Format](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Pack-Extension-in-XPI-Format). The updated xpi file must be pushed along with the crawler code changes.
+If you make a change to the crawler code, you must [re-package the Extension in XPI Format](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Pack-Extension-in-XPI-Format). The updated XPI file must be pushed along with the crawler code changes.
 
 
 
