@@ -242,6 +242,10 @@ For detailed information about the folders and files, please check out the Googl
 
 The GPP String encoding/decoding process is described by the IAB [here](https://github.com/InteractiveAdvertisingBureau/Global-Privacy-Platform/blob/main/Core/Consent%20String%20Specification.md). The IAB has a [website](https://iabgpp.com/#) to decode and encode GPP strings. This is helpful for spot checking and is the quickest way to encode/decode single GPP strings. They also have a [JS library](https://www.npmjs.com/package/@iabgpp/cmpapi) to encode and decode GPP strings on websites. Because we cannot directly use this library to decode GPP strings in Python, we converted the JS library to Python and use that for decoding (Python library found [here](https://drive.google.com/drive/folders/1b542jvVWm4ny9h_12fplL_VRvBfEVxFX?usp=drive_link)). The Python library will need to be updated when the IAB adds more sections to the GPP string. More information on updating the Python library and why we use it can be found in [issue 89](https://github.com/privacy-tech-lab/gpc-web-crawler/issues/89). GPP strings are automatically decoded using the Python library in the colabs. 
 
+## Updating the Crawler:
+
+If you make a change to the crawler code, you must [re-package the Extension in XPI Format](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Pack-Extension-in-XPI-Format). The updated xpi file must be pushed along with the crawler code changes.
+
 
 
 
