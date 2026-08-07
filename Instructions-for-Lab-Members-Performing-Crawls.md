@@ -12,7 +12,7 @@ Below, we outline the steps involved in each stage.
 - For CA crawls we set the location to Los Angeles, California.
 - For CO crawls we set the location to Denver, Colorado.
 - For NJ crawls we set the location to Secaucus, New Jersey.
-- For CT crawls we perform the crawl from Wesleyan University's campus (if we are not on campus, we use the [Wesleyan VPN](https://wesleyanedu.service-now.com/sp?id=kb_article_view&sysparm_article=KB0011325); however, is possible, we try to not use a VPN for CT).
+- For CT crawls we perform the crawl from Wesleyan University's campus (if we are not on campus, we use the [Wesleyan VPN](https://wesleyanedu.service-now.com/sp?id=kb_article_view&sysparm_article=KB0011325); however, if possible, we try to not use a VPN for CT).
 
 
 1. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
