@@ -56,7 +56,7 @@ Below, we outline the steps involved in each stage.
 ./merge_well_known_data.sh
 ```
 
-7. Rename `crawl_results` to `Crawl_Data_Mon_Year` where Mon and Year are the month and year, respectively, of the crawl.
+7. Rename `crawl_results` to `Ab_Crawl_Data_Mon_Year` where Ab is the state abbreviation, Mon is the month the crawl took place, and Year is the year the crawl took place.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
 Alternatively, you may create a `Crawl_Data_Mon_Year` folder in the Web Crawler folder and upload each batch as you complete it, instead of uploading all of them at once.
