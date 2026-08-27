@@ -11,7 +11,7 @@ Below, we outline the steps involved in each stage.
 0. Set the [Mullvad VPN](https://mullvad.net/en) to the appropriate location you wish to crawl for:
 - For CA crawls we set the location to Los Angeles, California.
 - For CO crawls we set the location to Denver, Colorado.
-- For NJ crawls we set the location to Secaucus, New Jersey.
+- For NJ crawls we set the location to Secaucus, New Jersey. NOTE: Mullvad's NJ VPN uses an NY IP address, see [Mullvad's New Jersey VPN](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md#74-mullvads-new-jersey-vpn) for more information.
 - For CT crawls we perform the crawl from Wesleyan University's campus (if we are not on campus, we use the [Wesleyan VPN](https://wesleyanedu.service-now.com/sp?id=kb_article_view&sysparm_article=KB0011325); however, if possible, we try to not use a VPN for CT).
 
 
