@@ -8,34 +8,36 @@ Below, we outline the steps involved in each stage.
 
 ## Crawling the First 8 Batches
 
-0. Set the [Mullvad VPN](https://mullvad.net/en) to the appropriate location you wish to crawl for:
+0. Ensure that the XPI file is up to date. Each time the crawler code is changed you must [re-package the Extension in XPI Format](https://github.com/privacy-tech-lab/gpc-web-crawler/wiki/Pack-Extension-in-XPI-Format). Check commit history of this repo against the date on the XPI file to make sure the XPI was last repackaged with the most recent crawler code changes. The updated XPI file must be pushed to the GitHub along with the crawler code changes.
+
+1. Set the [Mullvad VPN](https://mullvad.net/en) to the appropriate location you wish to crawl for:
 - For CA crawls we set the location to Los Angeles, California.
 - For CO crawls we set the location to Denver, Colorado.
 - For NJ crawls we set the location to Secaucus, New Jersey. NOTE: Mullvad's NJ VPN uses an NY IP address, see [Mullvad's New Jersey VPN](https://github.com/privacy-tech-lab/gpc-web-crawler/blob/main/README.md#74-mullvads-new-jersey-vpn) for more information.
 - For CT crawls we perform the crawl from Wesleyan University's campus (if we are not on campus, we use the [Wesleyan VPN](https://wesleyanedu.service-now.com/sp?id=kb_article_view&sysparm_article=KB0011325); however, if possible, we try to not use a VPN for CT).
 
 
-1. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
+2. Before starting the crawl, ensure you've set up Docker and cloned the crawler repository.
    - If you haven't already, follow steps 1–4 in the [README](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#4-development) to install and initialize Docker and set up the `gpc-web-crawler` repository:
 
       - Install Docker Desktop.
       - Authenticate Docker.
       - Clone the repository.
-2. In your Terminal, navigate to the `gpc-web-crawler` directory.
+3. In your Terminal, navigate to the `gpc-web-crawler` directory.
 
-3. Remove previous crawl outputs if present:
+4. Remove previous crawl outputs if present:
       ```bash
       rm -rf crawl_results
       ```
 
-4. Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
+5. Run the following command to verify that the Docker compose stack (`gpc-web-crawler`) isn't already running:
    ```bash
    make check-if-up
    ```
    - If the command prints `true` (the stack is running), run `make stop` to shut down the compose stack.
    - If it prints `false` (the stack is not running), proceed to the next step.
 
-5. For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
+6. For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
    1. Run:
       ```bash
       make start-debug
@@ -51,12 +53,12 @@ Below, we outline the steps involved in each stage.
    7. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
    8. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
 
-6. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command, and rename its folder from `well-known` to `Extra`
+7. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command, and rename its folder from `well-known` to `Extra`
 ```bash
 ./merge_well_known_data.sh
 ```
 
-7. Rename `crawl_results` to `St_Crawl_Data_Mon_Year` where St is the state name, Mon is the month the crawl took place, and Year is the year the crawl took place.
+8. Rename `crawl_results` to `St_Crawl_Data_Mon_Year` where St is the state name, Mon is the month the crawl took place, and Year is the year the crawl took place.
 8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
 Alternatively, you may create a `Crawl_Data_Mon_Year` folder in the Web Crawler folder and upload each batch as you complete it, instead of uploading all of them at once.
