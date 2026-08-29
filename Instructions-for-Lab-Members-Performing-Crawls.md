@@ -58,10 +58,12 @@ Below, we outline the steps involved in each stage.
 ./merge_well_known_data.sh
 ```
 
-8. Rename `crawl_results` to `St_Crawl_Data_Mon_Year` where St is the state name, Mon is the month the crawl took place, and Year is the year the crawl took place.
-8. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
+8. Rename `crawl_results` to `St_Crawl_Data_Mon_Year`, where St is the state name, Mon is the month the crawl took place, and Year is the year the crawl took place.
+9. Upload the renamed `crawl_results` directory to the [Web Crawler folder](https://drive.google.com/drive/folders/1r6H2zUWoo538bpEHR_j7TS0GlQCm2O-z?usp=drive_link) in Google drive.
 
-Alternatively, you may create a `Crawl_Data_Mon_Year` folder in the Web Crawler folder and upload each batch as you complete it, instead of uploading all of them at once.
+   Alternatively, you may create a `Crawl_Data_Mon_Year` folder in the Web Crawler folder and upload each batch as you complete it, instead of uploading all of them at once.
+
+10. Upon finishing the crawl, open an issue in this repo "Back up crawl data Mon Year", where Mon is the month the crawl took place, and Year is the year the crawl took place. Assign it to @SebastianZimmeck.
 
 ## Identifying and Crawling Redo Sites
 
