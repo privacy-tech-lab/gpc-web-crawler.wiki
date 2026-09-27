@@ -38,20 +38,25 @@ Below, we outline the steps involved in each stage.
    - If it prints `false` (the stack is not running), proceed to the next step.
 
 6. For each batch number `n` (where `n` is from 1 to 8), repeat these steps:
-   1. Run:
+
+   1. If using a Mac to perform the crawl, open a new terminal window and run the command:
+   ```caffeinate```
+   This prevents your Mac from falling asleep during the crawl while it is running without altering its              settings. Command C to end the caffeinated session. Otherwise adjust your settings to prevent your laptop from sleeping/shutting down during the crawl.
+
+   2. Run:
       ```bash
       make start-debug
       ```
-   2. When prompted for a number between 1 and 8, enter your chosen batch number (`n`).
-   3. Once the crawl is complete, shut down the compose stack:
+   3. When prompted for a number between 1 and 8, enter your chosen batch number (`n`).
+   4. Once the crawl is complete, shut down the compose stack:
       ```bash
       make stop
       ```
-   4. Inside the `crawl_results` folder, find the corresponding batch folder for the crawl you just performed. Locate `analysis.json` and `debug.json`, and affix the batch number to their name. ie, `analysis.json` should be renamed to `analysis-pt1.json`, and `debug.json` to `debug-pt1.json` for batch 1.
-   5. Save the terminal output as a text file, named similarly to `Terminal Saved Output-pt1.txt`, to the batch folder, affixing the batch number as before.
-   6. Open the batch folder, and ensure `well-known-data.csv` and `well-known-errors.json` are inside the folder entitled `Extra`. Sometimes, these files don't appear. If this is the case, you should redo the crawl. We also have a [dedicated well-known/gpc.json Python Script](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#82-well-knowngpcjson-python-script) to only perform a .well-known crawl. However, for data consistency, we have done a full redo crawl in the past. A possible remedy for repeated non-generation issues is restarting your computer and using a new terminal. Please also note that `well-known-errors.json` is not generated immediately after the crawler finishes gathering data and it can take up to 10 minutes to appear in the batch folder.
-   7. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
-   8. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
+   5. Inside the `crawl_results` folder, find the corresponding batch folder for the crawl you just performed. Locate `analysis.json` and `debug.json`, and affix the batch number to their name. ie, `analysis.json` should be renamed to `analysis-pt1.json`, and `debug.json` to `debug-pt1.json` for batch 1.
+   6. Save the terminal output as a text file, named similarly to `Terminal Saved Output-pt1.txt`, to the batch folder, affixing the batch number as before.
+   7. Open the batch folder, and ensure `well-known-data.csv` and `well-known-errors.json` are inside the folder entitled `Extra`. Sometimes, these files don't appear. If this is the case, you should redo the crawl. We also have a [dedicated well-known/gpc.json Python Script](https://github.com/privacy-tech-lab/gpc-web-crawler?tab=readme-ov-file#82-well-knowngpcjson-python-script) to only perform a .well-known crawl. However, for data consistency, we have done a full redo crawl in the past. A possible remedy for repeated non-generation issues is restarting your computer and using a new terminal. Please also note that `well-known-errors.json` is not generated immediately after the crawler finishes gathering data and it can take up to 10 minutes to appear in the batch folder.
+   8. Inside Docker, locate the `crawl_driver1` container. Copy the output and save it as an .rtf file named similarly to `logs-pt1.rtf` inside of the `Extra` folder, affixing the batch number as before.
+   9. Navigate to the localhost, and export the entries table as a .csv file. Save this to the `Extra` folder, naming it similarly to `entries-pt1.csv`, affixing the batch number as before.
 
 7. With all 8 baches completed, generate the merged `well-known-data.csv` file by running the following command, and rename its folder from `well-known` to `Extra`
 ```bash
