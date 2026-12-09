@@ -41,8 +41,7 @@ Below, we outline the steps involved in each stage.
 
    1. If using a Mac to perform the crawl, open a new terminal window and run the command:
    ```caffeinate```
-   This prevents your Mac from falling asleep during the crawl while it is running without altering its              settings. Command C to end the caffeinated session. Otherwise adjust your settings to prevent your laptop from sleeping/shutting down during the crawl.
-
+   This prevents your Mac from falling asleep during the crawl while it is running without altering its              settings. Command C to end the caffeinated session. Otherwise adjust your settings to prevent your laptop from sleeping/shutting down during the crawl. Generally we advise to not close your laptop during the crawl, if you must it is okay, but keep in mind closing your laptop pauses the crawl so we avoid doing this.
    2. Run:
       ```bash
       make start-debug
